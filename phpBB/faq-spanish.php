@@ -107,7 +107,7 @@ include('page_header.'.$phpEx);
 	:(.
 	Este sistema de foros automáticamente convierte ciertos smilies a una representación gráfica.
         Actualmente se traducen los siguientes smilies: </font><BR>
-	<table width="50%" ALIGN="CENTER" BGCOLOR="<?php echo $table_bgcolor?>" CELLSPACEING=1 BORDER="0">
+	<table width="50%" ALIGN="CENTER" BGCOLOR="<?php echo $table_bgcolor?>" CELLSPACING=1 BORDER="0">
 	  <TR><TD>
 	  <TABLE WIDTH="100%" BORDER="0">
 		 <TR BGCOLOR="<?php echo $color1?>">

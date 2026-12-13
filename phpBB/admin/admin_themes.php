@@ -183,92 +183,92 @@ else if(forum_user_is_admin($userdata, $user_logged_in)) {
 	   </TR>
 	   <TR ALIGN="LEFT">
 	   <TD BGCOLOR="<?php echo $color1?>"><FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize2?>" COLOR="<?php echo $textcolor?>">Theme Name:</TD>
-	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="35" MAXLENTH="35" NAME="theme_name"></TD>
+	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="35" MAXLENGTH="35" NAME="theme_name"></TD>
 	   </TR>
 	   <TR ALIGN="LEFT">
 	   <TD BGCOLOR="<?php echo $color1?>"><FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize2?>" COLOR="<?php echo $textcolor?>">Background Color:<BR>
 	   <FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize1?>" COLOR="<?php echo $textcolor?>"><I>(In HEX, eg.: #000000 = Black)</I></FONT></TD>
-	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="10" MAXLENTH="10" NAME="theme_bgcolor"></TD>
+	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="10" MAXLENGTH="10" NAME="theme_bgcolor"></TD>
 	   </TR>
 	   <TR ALIGN="LEFT">
 	   <TD BGCOLOR="<?php echo $color1?>"><FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize2?>" COLOR="<?php echo $textcolor?>">Text Color:<BR>
 	   <FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize1?>" COLOR="<?php echo $textcolor?>"><I>(In HEX, eg.: #000000 = Black)</I></FONT></TD>
-	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="10" MAXLENTH="10" NAME="theme_textcolor"></TD>
+	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="10" MAXLENGTH="10" NAME="theme_textcolor"></TD>
 	   </TR>
 	   <TR ALIGN="LEFT">
 	   <TD BGCOLOR="<?php echo $color1?>"><FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize2?>" COLOR="<?php echo $textcolor?>">Table Color 1:<BR>
 	   <FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize1?>" COLOR="<?php echo $textcolor?>"><I>(In HEX, eg.: #000000 = Black)</I></FONT></TD>
-	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="10" MAXLENTH="10" NAME="theme_color1"></TD>
+	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="10" MAXLENGTH="10" NAME="theme_color1"></TD>
 	   </TR>
 	   <TR ALIGN="LEFT">
 	   <TD BGCOLOR="<?php echo $color1?>"><FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize2?>" COLOR="<?php echo $textcolor?>">Table Color 2:<BR>
 	   <FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize1?>" COLOR="<?php echo $textcolor?>"><I>(In HEX, eg.: #000000 = Black)</I></FONT></TD>
-	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="10" MAXLENTH="10" NAME="theme_color2"></TD>
+	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="10" MAXLENGTH="10" NAME="theme_color2"></TD>
 	   </TR>
 	   <TR ALIGN="LEFT">
 	   <TD BGCOLOR="<?php echo $color1?>"><FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize2?>" COLOR="<?php echo $textcolor?>">Table Border Color:<BR>
 	   <FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize1?>" COLOR="<?php echo $textcolor?>"><I>(In HEX, eg.: #000000 = Black)</I></FONT></TD>
-	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="10" MAXLENTH="10" NAME="theme_tablebg"></TD>
+	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="10" MAXLENGTH="10" NAME="theme_tablebg"></TD>
 	   </TR>
 	   <TR ALIGN="LEFT">
 	   <TD BGCOLOR="<?php echo $color1?>"><FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize2?>" COLOR="<?php echo $textcolor?>">Link Color:<BR>
 	   <FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize1?>" COLOR="<?php echo $textcolor?>"><I>(In HEX, eg.: #000000 = Black)</I></FONT></TD>
-	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="10" MAXLENTH="10" NAME="theme_linkcolor"></TD>
+	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="10" MAXLENGTH="10" NAME="theme_linkcolor"></TD>
 	   </TR>
 	   <TR ALIGN="LEFT">
 	   <TD BGCOLOR="<?php echo $color1?>"><FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize2?>" COLOR="<?php echo $textcolor?>">Visited Link Color:<BR>
 	   <FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize1?>" COLOR="<?php echo $textcolor?>"><I>(In HEX, eg.: #000000 = Black)</I></FONT></TD>
-	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="10" MAXLENTH="10" NAME="theme_vlinkcolor"></TD>
+	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="10" MAXLENGTH="10" NAME="theme_vlinkcolor"></TD>
 	   </TR>
 	   <TR ALIGN="LEFT">
 	   <TD BGCOLOR="<?php echo $color1?>"><FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize2?>" COLOR="<?php echo $textcolor?>">Font:<BR>
 	   <FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize1?>" COLOR="<?php echo $textcolor?>"><I>(eg.: Verdana,Tahoma)</I></FONT></TD>
-	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="35" MAXLENTH="100" NAME="theme_fontface"></TD>
+	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="35" MAXLENGTH="100" NAME="theme_fontface"></TD>
 	   </TR>
 	   <TR ALIGN="LEFT">
 	   <TD BGCOLOR="<?php echo $color1?>"><FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize2?>" COLOR="<?php echo $textcolor?>">Normal Font Size:<BR>
 	   <FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize1?>" COLOR="<?php echo $textcolor?>"><I>(eg.: 1)</I></FONT></TD>
-	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="2" MAXLENTH="5" NAME="theme_fontsize1"></TD>
+	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="2" MAXLENGTH="5" NAME="theme_fontsize1"></TD>
 	   </TR>
 	   <TR ALIGN="LEFT">
 	   <TD BGCOLOR="<?php echo $color1?>"><FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize2?>" COLOR="<?php echo $textcolor?>">Header Font Size:<BR>
 	   <FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize1?>" COLOR="<?php echo $textcolor?>"><I>(eg.: 2)</I></FONT></TD>
-	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="2" MAXLENTH="5" NAME="theme_fontsize2"></TD>
+	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="2" MAXLENGTH="5" NAME="theme_fontsize2"></TD>
 	   </TR>
 	   <TR ALIGN="LEFT">
 	   <TD BGCOLOR="<?php echo $color1?>"><FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize2?>" COLOR="<?php echo $textcolor?>">Small Font Size:<BR>
 	   <FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize1?>" COLOR="<?php echo $textcolor?>"><I>(eg.: -2)</I></FONT></TD>
-	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="2" MAXLENTH="5" NAME="theme_fontsize3"></TD>
+	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="2" MAXLENGTH="5" NAME="theme_fontsize3"></TD>
 	   </TR>
 	   <TR ALIGN="LEFT">
 	   <TD BGCOLOR="<?php echo $color1?>"><FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize2?>" COLOR="<?php echo $textcolor?>">Large Font Size:<BR>
 	   <FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize1?>" COLOR="<?php echo $textcolor?>"><I>(eg.: +1)</I></FONT></TD>
-	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="2" MAXLENTH="5" NAME="theme_fontsize4"></TD>
+	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="2" MAXLENGTH="5" NAME="theme_fontsize4"></TD>
 	   </TR>
 	   <TR ALIGN="LEFT">
 	   <TD BGCOLOR="<?php echo $color1?>"><FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize2?>" COLOR="<?php echo $textcolor?>">Table Width:<BR>
 	   <FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize1?>" COLOR="<?php echo $textcolor?>"><I>(eg.: 95%)</I></FONT></TD>
-	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="4" MAXLENTH="5" NAME="theme_tablewidth"></TD>
+	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="4" MAXLENGTH="5" NAME="theme_tablewidth"></TD>
 	   </TR>
 	   <TR ALIGN="LEFT">
 	   <TD BGCOLOR="<?php echo $color1?>"><FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize2?>" COLOR="<?php echo $textcolor?>">Header Image:<BR>
 	   <FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize1?>" COLOR="<?php echo $textcolor?>"><I>(eg.: mytheme/header.jpg)</I></FONT></TD>
-	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="35" MAXLENTH="255" NAME="image_header"></TD>
+	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="35" MAXLENGTH="255" NAME="image_header"></TD>
 	   </TR>
 	   <TR ALIGN="LEFT">
 	   <TD BGCOLOR="<?php echo $color1?>"><FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize2?>" COLOR="<?php echo $textcolor?>">New Topic Image:<BR>
 	   <FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize1?>" COLOR="<?php echo $textcolor?>"><I>(eg.: mytheme/newtopic.jpg)</I></FONT></TD>
-	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="35" MAXLENTH="255" NAME="image_newtopic"></TD>
+	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="35" MAXLENGTH="255" NAME="image_newtopic"></TD>
 	   </TR>
 	   <TR ALIGN="LEFT">
 	   <TD BGCOLOR="<?php echo $color1?>"><FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize2?>" COLOR="<?php echo $textcolor?>">Reply Image:<BR>
 	   <FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize1?>" COLOR="<?php echo $textcolor?>"><I>(eg.: mytheme/reply.jpg)</I></FONT></TD>
-	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="35" MAXLENTH="255" NAME="image_reply"></TD>
+	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="35" MAXLENGTH="255" NAME="image_reply"></TD>
 	   </TR>
 	   <TR ALIGN="LEFT">
 	   <TD BGCOLOR="<?php echo $color1?>"><FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize2?>" COLOR="<?php echo $textcolor?>">Reply Locked Image:<BR>
 	   <FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize1?>" COLOR="<?php echo $textcolor?>"><I>(eg.: mytheme/reply-locked.jpg)</I></FONT></TD>
-	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="35" MAXLENTH="255" NAME="image_replylocked"></TD>
+	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="35" MAXLENGTH="255" NAME="image_replylocked"></TD>
 	   </TR>
 	   <TR ALIGN="CENTER" BGCOLOR="<?php echo $color1?>">
 	   <TD COLSPAN="2">
@@ -382,92 +382,92 @@ else if(forum_user_is_admin($userdata, $user_logged_in)) {
 	   </TR>
 	   <TR ALIGN="LEFT">
 	   <TD BGCOLOR="<?php echo $color1?>"><FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize2?>" COLOR="<?php echo $textcolor?>">Theme Name:</TD>
-	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="35" MAXLENTH="35" NAME="theme_name" VALUE="<?php echo $m[theme_name]?>"></TD>
+	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="35" MAXLENGTH="35" NAME="theme_name" VALUE="<?php echo $m[theme_name]?>"></TD>
 	   </TR>
 	   <TR ALIGN="LEFT">
 	   <TD BGCOLOR="<?php echo $color1?>"><FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize2?>" COLOR="<?php echo $textcolor?>">Background Color:<BR>
 	   <FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize1?>" COLOR="<?php echo $textcolor?>"><I>(In HEX, eg.: #000000 = Black)</I></FONT></TD>
-	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="10" MAXLENTH="10" NAME="theme_bgcolor" VALUE="<?php echo $m[bgcolor]?>"></TD>
+	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="10" MAXLENGTH="10" NAME="theme_bgcolor" VALUE="<?php echo $m[bgcolor]?>"></TD>
 	   </TR>
 	   <TR ALIGN="LEFT">
 	   <TD BGCOLOR="<?php echo $color1?>"><FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize2?>" COLOR="<?php echo $textcolor?>">Text Color:<BR>
 	   <FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize1?>" COLOR="<?php echo $textcolor?>"><I>(In HEX, eg.: #000000 = Black)</I></FONT></TD>
-	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="10" MAXLENTH="10" NAME="theme_textcolor" VALUE="<?php echo $m[textcolor]?>"></TD>
+	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="10" MAXLENGTH="10" NAME="theme_textcolor" VALUE="<?php echo $m[textcolor]?>"></TD>
 	   </TR>
 	   <TR ALIGN="LEFT">
 	   <TD BGCOLOR="<?php echo $color1?>"><FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize2?>" COLOR="<?php echo $textcolor?>">Table Color 1:<BR>
 	   <FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize1?>" COLOR="<?php echo $textcolor?>"><I>(In HEX, eg.: #000000 = Black)</I></FONT></TD>
-	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="10" MAXLENTH="10" NAME="theme_color1" VALUE="<?php echo $m[color1]?>"></TD>
+	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="10" MAXLENGTH="10" NAME="theme_color1" VALUE="<?php echo $m[color1]?>"></TD>
 	   </TR>
 	   <TR ALIGN="LEFT">
 	   <TD BGCOLOR="<?php echo $color1?>"><FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize2?>" COLOR="<?php echo $textcolor?>">Table Color 2:<BR>
 	   <FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize1?>" COLOR="<?php echo $textcolor?>"><I>(In HEX, eg.: #000000 = Black)</I></FONT></TD>
-	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="10" MAXLENTH="10" NAME="theme_color2" VALUE="<?php echo $m[color2]?>"></TD>
+	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="10" MAXLENGTH="10" NAME="theme_color2" VALUE="<?php echo $m[color2]?>"></TD>
 	   </TR>
 	   <TR ALIGN="LEFT">
 	   <TD BGCOLOR="<?php echo $color1?>"><FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize2?>" COLOR="<?php echo $textcolor?>">Table Border Color:<BR>
 	   <FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize1?>" COLOR="<?php echo $textcolor?>"><I>(In HEX, eg.: #000000 = Black)</I></FONT></TD>
-	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="10" MAXLENTH="10" NAME="theme_tablebg" VALUE="<?php echo $m[table_bgcolor]?>"></TD>
+	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="10" MAXLENGTH="10" NAME="theme_tablebg" VALUE="<?php echo $m[table_bgcolor]?>"></TD>
 	   </TR>
 	   <TR ALIGN="LEFT">
 	   <TD BGCOLOR="<?php echo $color1?>"><FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize2?>" COLOR="<?php echo $textcolor?>">Link Color:<BR>
 	   <FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize1?>" COLOR="<?php echo $textcolor?>"><I>(In HEX, eg.: #000000 = Black)</I></FONT></TD>
-	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="10" MAXLENTH="10" NAME="theme_linkcolor" VALUE="<?php echo $m[linkcolor]?>"></TD>
+	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="10" MAXLENGTH="10" NAME="theme_linkcolor" VALUE="<?php echo $m[linkcolor]?>"></TD>
 	   </TR>
 	   <TR ALIGN="LEFT">
 	   <TD BGCOLOR="<?php echo $color1?>"><FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize2?>" COLOR="<?php echo $textcolor?>">Visited Link Color:<BR>
 	   <FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize1?>" COLOR="<?php echo $textcolor?>"><I>(In HEX, eg.: #000000 = Black)</I></FONT></TD>
-	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="10" MAXLENTH="10" NAME="theme_vlinkcolor" VALUE="<?php echo $m[vlinkcolor]?>"></TD>
+	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="10" MAXLENGTH="10" NAME="theme_vlinkcolor" VALUE="<?php echo $m[vlinkcolor]?>"></TD>
 	   </TR>
 	   <TR ALIGN="LEFT">
 	   <TD BGCOLOR="<?php echo $color1?>"><FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize2?>" COLOR="<?php echo $textcolor?>">Font:<BR>
 	   <FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize1?>" COLOR="<?php echo $textcolor?>"><I>(eg.: Verdana,Tahoma)</I></FONT></TD>
-	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="35" MAXLENTH="100" NAME="theme_fontface" VALUE="<?php echo $m[fontface]?>"></TD>
+	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="35" MAXLENGTH="100" NAME="theme_fontface" VALUE="<?php echo $m[fontface]?>"></TD>
 	   </TR>
 	   <TR ALIGN="LEFT">
 	   <TD BGCOLOR="<?php echo $color1?>"><FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize2?>" COLOR="<?php echo $textcolor?>">Normal Font Size:<BR>
 	   <FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize1?>" COLOR="<?php echo $textcolor?>"><I>(eg.: 1)</I></FONT></TD>
-	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="2" MAXLENTH="5" NAME="theme_fontsize1" VALUE="<?php echo $m[fontsize1]?>"></TD>
+	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="2" MAXLENGTH="5" NAME="theme_fontsize1" VALUE="<?php echo $m[fontsize1]?>"></TD>
 	   </TR>
 	   <TR ALIGN="LEFT">
 	   <TD BGCOLOR="<?php echo $color1?>"><FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize2?>" COLOR="<?php echo $textcolor?>">Header Font Size:<BR>
 	   <FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize1?>" COLOR="<?php echo $textcolor?>"><I>(eg.: 2)</I></FONT></TD>
-	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="2" MAXLENTH="5" NAME="theme_fontsize2" VALUE="<?php echo $m[fontsize2]?>"></TD>
+	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="2" MAXLENGTH="5" NAME="theme_fontsize2" VALUE="<?php echo $m[fontsize2]?>"></TD>
 	   </TR>
 	   <TR ALIGN="LEFT">
 	   <TD BGCOLOR="<?php echo $color1?>"><FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize2?>" COLOR="<?php echo $textcolor?>">Small Font Size:<BR>
 	   <FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize1?>" COLOR="<?php echo $textcolor?>"><I>(eg.: -2)</I></FONT></TD>
-	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="2" MAXLENTH="5" NAME="theme_fontsize3" VALUE="<?php echo $m[fontsize3]?>"></TD>
+	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="2" MAXLENGTH="5" NAME="theme_fontsize3" VALUE="<?php echo $m[fontsize3]?>"></TD>
 	   </TR>
 	   <TR ALIGN="LEFT">
 	   <TD BGCOLOR="<?php echo $color1?>"><FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize2?>" COLOR="<?php echo $textcolor?>">Large Font Size:<BR>
 	   <FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize1?>" COLOR="<?php echo $textcolor?>"><I>(eg.: +1)</I></FONT></TD>
-	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="2" MAXLENTH="5" NAME="theme_fontsize4" VALUE="<?php echo $m[fontsize4]?>"></TD>
+	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="2" MAXLENGTH="5" NAME="theme_fontsize4" VALUE="<?php echo $m[fontsize4]?>"></TD>
 	   </TR>
 	   <TR ALIGN="LEFT">
 	   <TD BGCOLOR="<?php echo $color1?>"><FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize2?>" COLOR="<?php echo $textcolor?>">Table Width:<BR>
 	   <FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize1?>" COLOR="<?php echo $textcolor?>"><I>(eg.: 95%)</I></FONT></TD>
-	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="4" MAXLENTH="5" NAME="theme_tablewidth" VALUE="<?php echo $m[tablewidth]?>"></TD>
+	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="4" MAXLENGTH="5" NAME="theme_tablewidth" VALUE="<?php echo $m[tablewidth]?>"></TD>
 	   </TR>
 	   <TR ALIGN="LEFT">
 	   <TD BGCOLOR="<?php echo $color1?>"><FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize2?>" COLOR="<?php echo $textcolor?>">Header Image:<BR>
 	   <FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize1?>" COLOR="<?php echo $textcolor?>"><I>(eg.: mytheme/header.jpg)</I></FONT></TD>
-	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="35" MAXLENTH="255" NAME="image_header" VALUE="<?php echo str_replace("images/", "", $m[header_image])?>"></TD>
+	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="35" MAXLENGTH="255" NAME="image_header" VALUE="<?php echo str_replace("images/", "", $m[header_image])?>"></TD>
 	   </TR>
 	   <TR ALIGN="LEFT">
 	   <TD BGCOLOR="<?php echo $color1?>"><FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize2?>" COLOR="<?php echo $textcolor?>">New Topic Image:<BR>
 	   <FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize1?>" COLOR="<?php echo $textcolor?>"><I>(eg.: mytheme/newtopic.jpg)</I></FONT></TD>
-	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="35" MAXLENTH="255" NAME="image_newtopic" VALUE="<?php echo str_replace("images/", "", $m[newtopic_image])?>"></TD>
+	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="35" MAXLENGTH="255" NAME="image_newtopic" VALUE="<?php echo str_replace("images/", "", $m[newtopic_image])?>"></TD>
 	   </TR>
 	   <TR ALIGN="LEFT">
 	   <TD BGCOLOR="<?php echo $color1?>"><FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize2?>" COLOR="<?php echo $textcolor?>">Reply Image:<BR>
 	   <FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize1?>" COLOR="<?php echo $textcolor?>"><I>(eg.: mytheme/reply.jpg)</I></FONT></TD>
-	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="35" MAXLENTH="255" NAME="image_reply" VALUE="<?php echo str_replace("images/", "", $m[reply_image])?>"></TD>
+	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="35" MAXLENGTH="255" NAME="image_reply" VALUE="<?php echo str_replace("images/", "", $m[reply_image])?>"></TD>
 	   </TR>
 	   <TR ALIGN="LEFT">
 	   <TD BGCOLOR="<?php echo $color1?>"><FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize2?>" COLOR="<?php echo $textcolor?>">Reply Locked Image:<BR>
 	   <FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize1?>" COLOR="<?php echo $textcolor?>"><I>(eg.: mytheme/reply-locked.jpg)</I></FONT></TD>
-	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="35" MAXLENTH="255" NAME="image_replylocked" VALUE="<?php echo str_replace("images/", "", $m[replylocked_image])?>"></TD>
+	   <TD BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" SIZE="35" MAXLENGTH="255" NAME="image_replylocked" VALUE="<?php echo str_replace("images/", "", $m[replylocked_image])?>"></TD>
 	   </TR>
 	   <TR ALIGN="CENTER" BGCOLOR="<?php echo $color1?>">
 	   <TD COLSPAN="2">

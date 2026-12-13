@@ -103,7 +103,7 @@ include('page_header.'.$phpEx);
 	Dieses Forumsystem verwandelt im Text der Beitr&auml;ge angegebene Smileys automatisch zu den entsprechenden kleinen
 	Bildchen.
 	Sie k&ouml;nnen zwischen den folgenden Smileys w&auml;hlen:</font><BR>
-	<table width="50%" ALIGN="CENTER" BGCOLOR="<?php echo $table_bgcolor?>" CELLSPACEING=1 BORDER="0">
+	<table width="50%" ALIGN="CENTER" BGCOLOR="<?php echo $table_bgcolor?>" CELLSPACING=1 BORDER="0">
 	  <TR><TD>
 	  <TABLE WIDTH="100%" BORDER="0">
 		 <TR BGCOLOR="<?php echo $color1?>">

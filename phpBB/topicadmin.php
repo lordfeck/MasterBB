@@ -142,8 +142,8 @@ if($submit || ($user_logged_in==1 && $mode=='viewip')) {
 	die("Error - No such user or post in the database.");
       $poster_host = gethostbyaddr($m[poster_ip]);
 ?>
-<TABLE BORDER="0" CELLPADDING="1" CELLSPACEING="0" ALIGN="CENTER" VALIGN="TOP" WIDTH="95%"><TR><TD BGCOLOR="<?php echo $table_bgcolor?>">
-<TABLE BORDER="0" CELLPADDING="1" CELLSPACEING="1" WIDTH="100%">
+<TABLE BORDER="0" CELLPADDING="1" CELLSPACING="0" ALIGN="CENTER" VALIGN="TOP" WIDTH="95%"><TR><TD BGCOLOR="<?php echo $table_bgcolor?>">
+<TABLE BORDER="0" CELLPADDING="1" CELLSPACING="1" WIDTH="100%">
 <TR BGCOLOR="<?php echo $color1?>" ALIGN="LEFT">
 	<TD COLSPAN="2" ALIGN="CENTER">Users IP and Account information</TD>
 </TR>

@@ -597,35 +597,35 @@ if($next) {
 	   <TD  BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" NAME="email" SIZE="25" MAXLENGTH="50"></TD>
 	   </TR>
 	   <TR ALIGN="LEFT">
-	   <TD  BGCOLOR="<?php echo $color1?>"  width=25%><b>ICQ Number: <b></TD>
+	   <TD  BGCOLOR="<?php echo $color1?>"  width=25%><b>ICQ Number:</b></TD>
 	   <TD  BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" NAME="icq" SIZE="10" MAXLENGTH="15"></TD>
 	   </TR>
 	   <TR ALIGN="LEFT">
-	   <TD  BGCOLOR="<?php echo $color1?>"  width=25%><b>AIM Name: <b></TD>
+	   <TD  BGCOLOR="<?php echo $color1?>"  width=25%><b>AIM Name:</b></TD>
 	   <TD  BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" NAME="aim" SIZE="15" MAXLENGTH="18"></TD>
 	   </TR>
 	   <TR ALIGN="LEFT">
-	   <TD  BGCOLOR="<?php echo $color1?>"  width=25%><b>Yahoo Messenger: <b></TD>
+	   <TD  BGCOLOR="<?php echo $color1?>"  width=25%><b>Yahoo Messenger:</b></TD>
 	   <TD  BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" NAME="yim" SIZE="25" MAXLENGTH="25"></TD>
 	   </TR>
 	   <TR ALIGN="LEFT">
-	   <TD  BGCOLOR="<?php echo $color1?>"  width=25%><b>MSN Messenger: <b></TD>
+	   <TD  BGCOLOR="<?php echo $color1?>"  width=25%><b>MSN Messenger:</b></TD>
 	   <TD  BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" NAME="msnm" SIZE="25" MAXLENGTH="25"></TD>
 	   </TR>
 	   <TR ALIGN="LEFT">
-	   <TD  BGCOLOR="<?php echo $color1?>"  width=25%><b>Website Address: <b></TD>
+	   <TD  BGCOLOR="<?php echo $color1?>"  width=25%><b>Website Address:</b></TD>
 	   <TD  BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" NAME="website" SIZE="25" MAXLENGTH="40" VALUE="http://"></TD>
 	   </TR>
 	   <TR ALIGN="LEFT">
-	   <TD  BGCOLOR="<?php echo $color1?>"  width=25%><b>Location: <b></TD>
+	   <TD  BGCOLOR="<?php echo $color1?>"  width=25%><b>Location:</b></TD>
 	   <TD  BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" NAME="from" SIZE="25" MAXLENGTH="40"></TD>
 	   </TR>
 	   <TR ALIGN="LEFT">
-	   <TD  BGCOLOR="<?php echo $color1?>"  width=25%><b>Occupation: <b></TD>
+	   <TD  BGCOLOR="<?php echo $color1?>"  width=25%><b>Occupation:</b></TD>
 	   <TD  BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" NAME="occ" SIZE="25" MAXLENGTH="40"></TD>
 	   </TR>
 	   <TR ALIGN="LEFT">
-	   <TD  BGCOLOR="<?php echo $color1?>"  width=25%><b>Interests: <b></TD>
+	   <TD  BGCOLOR="<?php echo $color1?>"  width=25%><b>Interests:</b></TD>
 	   <TD  BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" NAME="intrest" SIZE="25" MAXLENGTH="40"></TD>
 	   </TR>
 	   <TR ALIGN="LEFT">

@@ -100,7 +100,7 @@ registrazione o nel proprio profilo. Puoi registrarti cliccando
 	Questo sistema di messaggistica converte automaticamente alcune faccine
 	con una rappresentazione grafica.
 	Le seguenti sono supportate attualmente:</font><BR>
-	<table width="50%" ALIGN="CENTER" BGCOLOR="<?php echo $table_bgcolor?>" CELLSPACEING=1 BORDER="0">
+	<table width="50%" ALIGN="CENTER" BGCOLOR="<?php echo $table_bgcolor?>" CELLSPACING=1 BORDER="0">
 	  <TR><TD>
 	  <TABLE WIDTH="100%" BORDER="0">
 		 <TR BGCOLOR="<?php echo $color1?>">

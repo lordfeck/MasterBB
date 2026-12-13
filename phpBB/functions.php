@@ -1903,7 +1903,7 @@ function error_die($msg){
 	print("<br>
 		<TABLE BORDER=\"0\" CELLPADDING=\"1\" CELLSPACING=\"0\" ALIGN=\"CENTER\" VALIGN=\"TOP\" WIDTH=\"$tablewidth\">
 		<TR><TD BGCOLOR=\"$table_bgcolor\">
-			<TABLE BORDER=\"0\" CALLPADDING=\"1\" CELLSPACEING=\"1\" WIDTH=\"100%\">
+			<TABLE BORDER=\"0\" CELLPADDING=\"1\" CELLSPACING=\"1\" WIDTH=\"100%\">
 			<TR BGCOLOR=\"$color1\" ALIGN=\"LEFT\">
 				<TD>
 					<p><font face=\"Verdana\" size=\"2\"><ul>$msg</ul></font></P>

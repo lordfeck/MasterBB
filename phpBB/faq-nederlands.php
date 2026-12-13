@@ -100,7 +100,7 @@ include('page_header.'.$phpEx);
 	Dit bulletinboard converteerd automatisch bepaalde smilies naar een plaatje.
 		De volgende smilies worden momenteel ondersteund:
 		</font><BR>
-	<table width="50%" ALIGN="CENTER" BGCOLOR="<?php echo $table_bgcolor?>" CELLSPACEING=1 BORDER="0">
+	<table width="50%" ALIGN="CENTER" BGCOLOR="<?php echo $table_bgcolor?>" CELLSPACING=1 BORDER="0">
 	  <TR><TD>
 	  <TABLE WIDTH="100%" BORDER="0">
 		 <TR BGCOLOR="<?php echo $color1?>">

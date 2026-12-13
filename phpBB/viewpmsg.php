@@ -69,8 +69,8 @@ if (!$submit && !$user_logged_in) {
 
 ?>
 
-<TABLE BORDER="0" CELLPADDING="1" CELLPADDING="0" ALIGN="CENTER" VALIGN="TOP" WIDTH="95%"><TR><TD  BGCOLOR="<?php echo $table_bgcolor?>">
-<TABLE BORDER="0" CELLPADDING="3" CELLPADDING="1" WIDTH="100%">
+<TABLE BORDER="0" 1CELLSPACING="0" ALIGN="CENTER" VALIGN="TOP" WIDTH="95%"><TR><TD  BGCOLOR="<?php echo $table_bgcolor?>">
+<TABLE BORDER="0" 1CELLSPACING="1" WIDTH="100%">
 <TR BGCOLOR="<?php echo $color1?>" ALIGN="LEFT">
 	<TD WIDTH=20% COLSPAN=2><?php echo $l_from?></TD>
 </TR>

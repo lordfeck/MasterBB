@@ -102,7 +102,7 @@ include('page_header.'.$phpEx);
         automatically converts certain smilies to a graphical
         representation.
         The following smilies are currently supported: </font><BR>
-	<table width="50%" ALIGN="CENTER" BGCOLOR="<?php echo $table_bgcolor?>" CELLSPACEING=1 BORDER="0">
+	<table width="50%" ALIGN="CENTER" BGCOLOR="<?php echo $table_bgcolor?>" CELLSPACING=1 BORDER="0">
 	  <TR><TD>
 	  <TABLE WIDTH="100%" BORDER="0">
 		 <TR BGCOLOR="<?php echo $color1?>">
