@@ -192,7 +192,7 @@ def characterize(base_url: str, idle_timeout_test_seconds: int) -> None:
     )
     require(page, "Your Message has been stored", "XSS fixture send")
     page = login(admin, ADMIN_NAME, ADMIN_PASSWORD, admin=True)
-    require(page, "phpBB Forum Administration", "security administrator login")
+    require(page, "MasterBB Forum Administration", "security administrator login")
     page = admin.request("viewpmsg.php")
     reject(page, marker, "private-message HTML escaping")
     require(page, "&lt;script id=&quot;masterbb-xss&quot;&gt;", "private-message HTML escaping")

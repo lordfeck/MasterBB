@@ -1,4 +1,5 @@
 <?php
+const MASTERBB_VERSION = '1.5';
 /***************************************************************************
                            functions.php  -  description
                              -------------------
@@ -159,6 +160,9 @@ function forum_theme_validation_error($theme) {
 		return 'Theme table width must be a safe pixel value or percentage.';
 	}
 	foreach (array('header_image', 'newtopic_image', 'reply_image', 'replylocked_image') as $field) {
+		if ($field === 'header_image' && in_array($theme[$field] ?? '', ['images/header.svg', 'images/header-dark.svg'], true)) {
+			continue;
+		}
 		if (!forum_valid_local_asset($theme[$field] ?? '', 'images')) {
 			return 'Theme images must be local files below the images directory.';
 		}
@@ -1042,7 +1046,7 @@ function sanitize_theme_for_html($theme) {
 		'color1' => '#6C706D', 'color2' => '#2E4460', 'table_bgcolor' => '#001100',
 		'linkcolor' => '#11C6BD', 'vlinkcolor' => '#11C6BD', 'fontface' => 'sans-serif',
 		'fontsize1' => '1', 'fontsize2' => '2', 'fontsize3' => '-2', 'fontsize4' => '+1',
-		'tablewidth' => '95%', 'header_image' => 'images/header-dark.jpg',
+		'tablewidth' => '95%', 'header_image' => 'images/header-dark.svg',
 		'newtopic_image' => 'images/new_topic-dark.jpg', 'reply_image' => 'images/reply-dark.jpg',
 		'replylocked_image' => 'images/reply_locked-dark.jpg'
 	);
@@ -1975,6 +1979,10 @@ global $phpEx;
 
 function get_translated_file($file){
 	global $default_lang;
+	// Older installations store the original bundled banner names.
+	if (in_array($file, ['images/header.jpg', 'images/header-dark.jpg'], true)) {
+		$file = substr($file, 0, -3) . 'svg';
+	}
 	
 	// Try adding -default_lang to the filename. i.e.:
 	// reply.jpg  becomes something like  reply-nederlands.jpg

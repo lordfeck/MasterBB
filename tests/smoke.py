@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Black-box smoke tests for a freshly installed phpBB 1.4.4 board."""
+"""Black-box smoke tests for a freshly installed MasterBB board."""
 
 from __future__ import annotations
 
@@ -235,7 +235,7 @@ def install(base_url: str, database: str) -> None:
             "language": "english",
         },
     )
-    require(page, "successfully installed phpBB", "board configuration")
+    require(page, "successfully installed MasterBB", "board configuration")
     if browser.cookie("phpBBinstall") is not None:
         raise SmokeFailure("installer session: successful setup did not clear server-side state")
     report("board configured")
@@ -267,7 +267,7 @@ def exercise(base_url: str) -> None:
     page = admin.request("admin/index.php")
     require(page, "Forum Administration", "administrator login form")
     page = login(admin, ADMIN_NAME, ADMIN_PASSWORD, admin=True)
-    require(page, "phpBB Forum Administration", "administrator login")
+    require(page, "MasterBB Forum Administration", "administrator login")
     report("administrator login")
 
     page = admin.request(
@@ -457,7 +457,7 @@ def exercise(base_url: str) -> None:
     page = admin.request("admin/index.php")
     require(page, "Please enter your username and password", "administrator logout")
     page = login(admin, ADMIN_NAME, ADMIN_PASSWORD, admin=True)
-    require(page, "phpBB Forum Administration", "administrator re-login")
+    require(page, "MasterBB Forum Administration", "administrator re-login")
     report("administrator logout and re-login")
 
     admin_pages = (

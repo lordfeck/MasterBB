@@ -482,7 +482,7 @@ les crochets et le texte auquel vous appliquez le code.
 	<font size="<?php echo $FontSize2?>" face="<?php echo $FontFace?>" color="<?php echo $textcolor?>">
 	Pour des raisons de sécurité, vous ne pouvez pas joindre des documents attachés, à vos posts. Vous pouvez cependant faire un copier/coller
 	du texte dans votre post ou encore utiliser du code HTML ou BB pour fournir des liens vers des documents externes. Les documents attachés 
-	seront inclus dans une version future de phpBB. (NDT : phpBB 2.0 sûrement)</font>
+	seront inclus dans une version future de MasterBB.</font>
 	</td>
     </tr>
     <tr bgcolor="<?php echo $color1?>">
@@ -509,7 +509,7 @@ les crochets et le texte auquel vous appliquez le code.
     <tr bgcolor="<?php echo $color2?>">
         <td>
 	<font size="<?php echo $FontSize2?>" face="<?php echo $FontFace?>" color="<?php echo $textcolor?>">
-	Les "Announcements" n'ont pas été implémentés, mais il est prévu de le faire dans une prochaine version de phpBB
+	Les "Announcements" n'ont pas été implémentés, mais il est prévu de le faire dans une prochaine version de MasterBB
 	Cependant, l'administrateur peut créer un forum ou seuls les autres adminsitrateurs et modérateurs peuvent poster.
 	Ce type de forum peut facilement être utilisé comme un forum d'"Announcements".
  	</td>

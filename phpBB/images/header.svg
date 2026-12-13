@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="100" viewBox="0 0 300 100">
+  <title>MasterBB — A Forum That’s Free</title>
+  <rect width="300" height="100" fill="white"/>
+  <path d="M155 5C-42 12 -31 92 148 90Q264 89 289 49C227 107 -111 67 155 5"/>
+  <text x="77" y="46" font-family="Impact,Arial,sans-serif" font-weight="900" font-size="46" textLength="178" lengthAdjust="spacingAndGlyphs">MasterBB</text>
+  <text x="66" y="66" font-family="Georgia,serif" font-weight="bold" font-style="italic" font-size="21">A Forum That’s Free</text>
+</svg>

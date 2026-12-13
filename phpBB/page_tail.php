@@ -26,7 +26,7 @@ if(forum_user_is_admin($userdata, $user_logged_in)) {
 }
 ?>
 <FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize3?>" COLOR="<?php echo $textcolor?>">
-<CENTER><?php echo $l_poweredby?> <a href="http://www.phpbb.com/" target="_blank">phpBB</a> <?php echo "$l_version $phpbbversion"?><BR>
+<CENTER><?php echo $l_poweredby?> MasterBB <?php echo $l_version . ' ' . MASTERBB_VERSION ?><BR>
 <?php
   /* Please Note!
    * This is a notice to anyone who is using phpBB and altering this file.
@@ -38,7 +38,7 @@ if(forum_user_is_admin($userdata, $user_logged_in)) {
    * - The phpBB Group
    */
 ?>
-Copyright &copy; 2000 - 2001 <a href="http://www.phpbb.com/credits.php" target="_blank">The phpBB Group</a>
+Based on phpBB 1.4.4. Copyright &copy; 2000 - 2001 <a href="https://www.phpbb.com/" target="_blank">The phpBB Group</a>
 </CENTER>
 </font><BR>
 
@@ -50,7 +50,7 @@ $mtime = explode(" ",$mtime);
 $mtime = $mtime[1] + $mtime[0];
 $endtime = $mtime;
 $totaltime = ($endtime - $starttime);
-printf("<center><font size=-2>phpBB Created this page in %f seconds.</font></center>", $totaltime);
+printf("<center><font size=-2>MasterBB created this page in %f seconds.</font></center>", $totaltime);
 
 ?>
 

@@ -496,7 +496,7 @@ stessa cosa. Nota anche che i BBCode non sono case-sensitive (cio&egrave; puoi u
 	incollare il testo direttamente nei messaggi, o usare l'HTML e/o i
 	BBCode (se abilitati) per fornire collegamenti ipertestuali a documenti
 	esterni. Allegare file sar&agrave; possibile in una delle prossime 
-	versioni di phpBB.</font>
+	versioni di MasterBB.</font>
 	</td>
     </tr>
     <tr bgcolor="<?php echo $color1?>">

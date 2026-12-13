@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="100" viewBox="0 0 300 100">
+  <title>MasterBB — A Forum That’s Free</title>
+  <defs>
+    <radialGradient id="glow"><stop stop-color="#aaa"/><stop offset="1"/></radialGradient>
+    <pattern id="lines" width="1" height="3" patternUnits="userSpaceOnUse"><rect width="1" height="2"/></pattern>
+  </defs>
+  <rect width="300" height="100"/>
+  <ellipse cx="150" cy="45" rx="146" ry="44" fill="url(#glow)"/>
+  <rect width="300" height="100" fill="url(#lines)"/>
+  <g fill="white">
+    <text x="16" y="55" font-family="Georgia,serif" font-style="italic" font-size="60" letter-spacing="-3">MasterBB</text>
+    <text x="48" y="84" font-family="Courier New,monospace" font-weight="bold" font-size="20">A Forum That’s Free</text>
+  </g>
+</svg>

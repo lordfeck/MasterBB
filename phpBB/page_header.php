@@ -76,7 +76,7 @@ showheader($db);
 ?>
 <TABLE BORDER=0 WIDTH="<?php echo $TableWidth?>" CELLPADDING="5" ALIGN="CENTER">
 <TR>                    
-        <TD ALIGN="CENTER" WIDTH="50%" ROWSPAN="2"><a href="<?php echo $url_phpbb?>/index.<?php echo $phpEx ?>"><IMG SRC="<?php echo $header_image?>" border="0"></a><br>
+        <TD ALIGN="CENTER" WIDTH="50%" ROWSPAN="2"><a href="<?php echo $url_phpbb?>/index.<?php echo $phpEx ?>"><IMG ALT="MasterBB" SRC="<?php echo $header_image?>" border="0"></a><br>
 			</TD>
 <?php
 // Switch for cell two  (posts buttons)
@@ -153,7 +153,7 @@ switch($pagetype) {
 			 
 			if(!$result = db_query_params($sql, array((int) $userdata[user_id]), $db))
 			{
-				error_die("phpBB was unable to check private messages because " .db_error($db));
+				error_die("MasterBB was unable to check private messages because " .db_error($db));
 			}
 		
 			$row = @db_fetch_array($result);

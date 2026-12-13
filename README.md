@@ -1,8 +1,7 @@
 # MasterBB 1.5
 
-This is a compatibility port of phpBB 1.4.4. The application retains its
-original phpBB name and presentation for now while the runtime beneath it is
-being modernised.
+MasterBB is a port of phpBB 1.4.4 that preserves the original 2001 forum
+layout and operation on a modern runtime.
 
 The current compatibility milestone runs on:
 

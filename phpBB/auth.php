@@ -49,7 +49,7 @@ if(@fopen($config_file_name, "a"))
 	The config file is writable by the webserver. This is a major security risk
 	because anyone can change your server settings now by using the install script.<br><br>
 
-	phpBB will not be able to run until this is fixed. On unix systems this can be done
+	MasterBB will not be able to run until this is fixed. On unix systems this can be done
 	with the following command:<br><br>
 
 	<pre>chmod 644 config.<?php echo $phpEx?></pre>
@@ -70,9 +70,9 @@ if ($dbtype === 'sqlite') {
 	$db = @db_connect("$dbhost", "$dbuser", "$dbpasswd", 'mysql');
 }
 if(!$db)
-	die('<font size=+1>An Error Occurred</font><hr>phpBB was unable to connect to the database. Please verify the installed database configuration.');
+	die('<font size=+1>An Error Occurred</font><hr>MasterBB was unable to connect to the database. Please verify the installed database configuration.');
 if($dbtype === 'mysql' && !@db_select_db("$dbname",$db))
-	die('<font size=+1>An Error Occurred</font><hr>phpBB was unable to select its database. Please make sure you ran the installation script.');
+	die('<font size=+1>An Error Occurred</font><hr>MasterBB was unable to select its database. Please make sure you ran the installation script.');
 
 if(is_banned($REMOTE_ADDR, "ip", $db))
   die($l_banned);
@@ -202,7 +202,7 @@ if($override_user_themes == 1 || !$theme)
    $sql = "SELECT * FROM themes WHERE theme_default = 1";
    if(!$r = db_query($sql, $db))
    {
-		die('<font size=+1>An Error Occurred</font><hr>phpBB was unable to retrieve its default theme from the database.');
+		die('<font size=+1>An Error Occurred</font><hr>MasterBB was unable to retrieve its default theme from the database.');
    }
    if($theme = db_fetch_array($r))
    {

@@ -477,7 +477,7 @@ No debes usar los dos sistemas (HTML y BBCode) para hacer la misma función. Fíja
 	mensaje. Puedes cortar y pegar texto en tu mensaje, sin embargo,
 	o usar HTML y/o BB Code (si se permiten) para dar hipervínculos
 	a documentos externos. Los ficheros adjuntos se incluirán en una
-	versión futura de phpBB..</font>
+	versión futura de MasterBB.</font>
 	</td>
     </tr>
     <tr bgcolor="<?php echo $color1?>">

@@ -90,7 +90,7 @@ if(!$submit)
 			$query = "SELECT forum_name,forum_id FROM forums WHERE forum_type != 1";
 			if(!$result = db_query($query,$db))
 			{
-				die("<font size=+1>An Error Occurred</font><hr>phpBB was unable to query the forums database");
+				die("<font size=+1>An Error Occurred</font><hr>MasterBB was unable to query the forums database");
 			}
 			while($row = @db_fetch_array($result))
 			{
@@ -205,7 +205,7 @@ if(isset($search_username)&&$search_username!="")
 {
    if(!$result = db_query_params("SELECT user_id FROM users WHERE username = ?", array($search_username), $db))
 	{
-		error_die("<font size=+1>An Error Occurred</font><hr>phpBB was unable to query the forums database");
+		error_die("<font size=+1>An Error Occurred</font><hr>MasterBB was unable to query the forums database");
 	}
    $row = @db_fetch_array($result);
    if(!$row)
@@ -256,7 +256,7 @@ else
 
 	if(!$result = db_query_params($query, $query_params, $db))
 	{
-		die("<font size=+1>An Error Occurred</font><hr>phpBB was unable to query the forums database.");
+		die("<font size=+1>An Error Occurred</font><hr>MasterBB was unable to query the forums database.");
 	}
 
 	if(!$row = @db_fetch_array($result))

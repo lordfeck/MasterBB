@@ -474,7 +474,7 @@ BBCode is not case-sensitive (thus, you may use either <FONT COLOR="#FF0000">[UR
 	For security reasons, you may not attach files to any posts. You may
         cut and paste text into your post, however, or use BB Code
         (if enabled) to provide hyperlinks to
-        outside documents. File attachments will be included in a future version of phpBB.</font>
+        outside documents.</font>
 	</td>
     </tr>
     <tr bgcolor="<?php echo $color1?>">

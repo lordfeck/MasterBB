@@ -198,7 +198,7 @@ if ($next === 'database' && !$done && $dbtype === 'sqlite') {
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Strict//EN">
           <HTML>
           <HEAD>
-          <TITLE>phpBB - Installation</TITLE>
+          <TITLE>MasterBB - Installation</TITLE>
           </HEAD>
           <BODY BGCOLOR="#000000" TEXT="#FFFFFF" LINK="#11C6BD" VLINK="#11C6BD">
   
@@ -241,7 +241,7 @@ if($next) {
 	     echo "<font color=\"#00FF00\">Database Selected!</font><BR>";
 	 }
 	 flush();
-	 echo "Creating phpBB tables and inserting default data...<BR>";
+	 echo "Creating MasterBB tables and inserting default data...<BR>";
 	 flush();
 	 $tables = array ("categories" => "CREATE TABLE catagories (
 							     cat_id int(10) NOT NULL auto_increment,
@@ -483,13 +483,13 @@ if($next) {
 				 "INSERT INTO access VALUES (2,'Moderator')",
 				 "INSERT INTO access VALUES (3,'Super Moderator')",
 				 "INSERT INTO access VALUES (4,'Administrator')");
-	 $ta_themes_data = array("default" => "INSERT INTO themes VALUES (1,'Default','#000000','#FFFFFF','#6C706D','#2E4460','#001100','images/header-dark.jpg','images/new_topic-dark.jpg','images/reply-dark.jpg','#11C6BD','#11C6BD', '1', 'sans-serif', '1','2','-2','+1','95%','images/reply_locked-dark.jpg')",
-				 "ocean" => "INSERT INTO themes VALUES (2,'Ocean','#FFFFFF','#000000','#CCCCCC','#9BB6DA','#000000','images/header.jpg','images/new_topic.jpg','images/reply.jpg','#011001','#2100cc', '0', 'sans-serif', '1','2','-2','+1','95%','images/reply_locked-dark.jpg')",
-				 "OCPrices.com" => "INSERT INTO themes VALUES (3,'OCPrices.com','#FFFFFF','#000000','#efefef','#cdcdcd','#001100','images/header.jpg','images/new_topic.jpg','images/reply.jpg','#000000','#000000', '0', 'sans-serif', '1','2','-2','+1','95%','images/reply_locked-dark.jpg')",
-				 "Midnight Terminal" => "INSERT INTO themes VALUES (4,'Midnight Terminal','#101510','#D5E9D0','#283428','#162116','#0B100B','images/header-dark.jpg','images/new_topic-dark.jpg','images/reply-dark.jpg','#75D46C','#A7BD73', '0', 'monospace', '1','2','-2','+1','95%','images/reply_locked-dark.jpg')",
-				 "Sepia Gazette" => "INSERT INTO themes VALUES (5,'Sepia Gazette','#F2E6C8','#2D2114','#C9B68B','#E6D7B6','#5B422A','images/header.jpg','images/new_topic.jpg','images/reply.jpg','#6D1F1F','#4D2A16', '0', 'serif', '1','2','-2','+1','95%','images/reply_locked-dark.jpg')",
-				 "Redmond95" => "INSERT INTO themes VALUES (6,'Redmond95','#008080','#000000','#C0C0C0','#FFFFFF','#808080','images/header.jpg','images/new_topic.jpg','images/reply.jpg','#000080','#800080', '0', 'Arial, sans-serif', '1','2','-2','+1','95%','images/reply_locked-dark.jpg')",
-				 "Hot Dog Stand" => "INSERT INTO themes VALUES (7,'Hot Dog Stand','#FFFF00','#000000','#FF0000','#00FFFF','#FF00FF','images/header-dark.jpg','images/new_topic-dark.jpg','images/reply-dark.jpg','#0000FF','#800080', '0', 'Arial, sans-serif', '1','2','-2','+1','95%','images/reply_locked-dark.jpg')");
+	 $ta_themes_data = array("default" => "INSERT INTO themes VALUES (1,'Default','#000000','#FFFFFF','#6C706D','#2E4460','#001100','images/header-dark.svg','images/new_topic-dark.jpg','images/reply-dark.jpg','#11C6BD','#11C6BD', '1', 'sans-serif', '1','2','-2','+1','95%','images/reply_locked-dark.jpg')",
+				 "ocean" => "INSERT INTO themes VALUES (2,'Ocean','#FFFFFF','#000000','#CCCCCC','#9BB6DA','#000000','images/header.svg','images/new_topic.jpg','images/reply.jpg','#011001','#2100cc', '0', 'sans-serif', '1','2','-2','+1','95%','images/reply_locked-dark.jpg')",
+				 "OCPrices.com" => "INSERT INTO themes VALUES (3,'OCPrices.com','#FFFFFF','#000000','#efefef','#cdcdcd','#001100','images/header.svg','images/new_topic.jpg','images/reply.jpg','#000000','#000000', '0', 'sans-serif', '1','2','-2','+1','95%','images/reply_locked-dark.jpg')",
+				 "Midnight Terminal" => "INSERT INTO themes VALUES (4,'Midnight Terminal','#101510','#D5E9D0','#283428','#162116','#0B100B','images/header-dark.svg','images/new_topic-dark.jpg','images/reply-dark.jpg','#75D46C','#A7BD73', '0', 'monospace', '1','2','-2','+1','95%','images/reply_locked-dark.jpg')",
+				 "Sepia Gazette" => "INSERT INTO themes VALUES (5,'Sepia Gazette','#F2E6C8','#2D2114','#C9B68B','#E6D7B6','#5B422A','images/header.svg','images/new_topic.jpg','images/reply.jpg','#6D1F1F','#4D2A16', '0', 'serif', '1','2','-2','+1','95%','images/reply_locked-dark.jpg')",
+				 "Redmond95" => "INSERT INTO themes VALUES (6,'Redmond95','#008080','#000000','#C0C0C0','#FFFFFF','#808080','images/header.svg','images/new_topic.jpg','images/reply.jpg','#000080','#800080', '0', 'Arial, sans-serif', '1','2','-2','+1','95%','images/reply_locked-dark.jpg')",
+				 "Hot Dog Stand" => "INSERT INTO themes VALUES (7,'Hot Dog Stand','#FFFF00','#000000','#FF0000','#00FFFF','#FF00FF','images/header-dark.svg','images/new_topic-dark.jpg','images/reply-dark.jpg','#0000FF','#800080', '0', 'Arial, sans-serif', '1','2','-2','+1','95%','images/reply_locked-dark.jpg')");
 	 $ta_smile_data = array(
 				"INSERT INTO smiles VALUES (1,':D','icon_biggrin.gif','Very Happy')",
 				"INSERT INTO smiles VALUES (2,':-D','icon_biggrin.gif','Very Happy')",
@@ -574,7 +574,7 @@ if($next) {
 	                 <TD BGCOLOR="#001100">
 	                 <TABLE BORDER="0" CELLPADDING="1" CELLSPACING="1" WIDTH="100%">
 	                       <TR BGCOLOR="#6C706D" ALIGN="CENTER">
-	                       <TD COLSPAN="2"><b>phpBB Installer</b></TD>
+	                       <TD COLSPAN="2"><b>MasterBB Installer</b></TD>
 	                       </TR>
 	                       <TR BGCOLOR="#2E4460" ALIGN="LEFT">
 	                       <TD COLSPAN="2">Now that you have created your database you must create an 'Administrator', a user who will be able to alter the settings of the forum. You can use your own username for this. Other Administrators can be added after the installation is completed.</TD>
@@ -708,7 +708,7 @@ if($next) {
 	<TD BGCOLOR="#001100">
 	<TABLE BORDER="0" CELLPADDING="1" CELLSPACING="1" WIDTH="100%">
 	<TR BGCOLOR="#6C706D" ALIGN="CENTER">
-	<TD COLSPAN="2"><b>phpBB Installer</b></TD>
+	<TD COLSPAN="2"><b>MasterBB Installer</b></TD>
 	</TR>
 	<TR BGCOLOR="#2E4460" ALIGN="LEFT">
 	<TD COLSPAN="2">Administrator user, <b><?php echo html_escape($username) ?></b>, is ready. Next you must set some forum wide options.</TD>
@@ -827,12 +827,12 @@ The Site Admin</TEXTAREA></TD>
                          <TD BGCOLOR="#001100">
                          <TABLE BORDER="0" CELLPADDING="1" CELLSPACING="1" WIDTH="100%">
                                <TR BGCOLOR="#6C706D" ALIGN="CENTER">
-                               <TD COLSPAN="2"><b>phpBB Installer</b></TD>
+                               <TD COLSPAN="2"><b>MasterBB Installer</b></TD>
                                </TR>
                                <TR BGCOLOR="#2E4460" ALIGN="LEFT">
-                               <TD COLSPAN="2">Congratulations! You have now successfully installed phpBB.<P>Please make sure you have also edited your config.php file correctly, and that
-you have read the INSTALL file that came with this software package.<P>You may now proceed to the <a href="admin/">Administration Area</a> and configure your forums and other settings.<P>Thank you for choosing phpBB<BR> - The phpBB
-Team.<BR> - <a href="http://www.phpbb.com/" target="_blank">http://www.phpBB.com/</a></TD>
+                               <TD COLSPAN="2">Congratulations! You have now successfully installed MasterBB.
+<P>Setup is locked. Visit the <a href="admin/">Administration Area</a> to configure your forums.
+<P>Thank you for choosing MasterBB.</TD>
 </TR>
 </TABLE></TD></TR></TABLE>		     
 <?php
@@ -858,10 +858,10 @@ else {  // First screen
 	      <TD BGCOLOR="#001100">
 	      <TABLE BORDER="0" CELLPADDING="1" CELLSPACING="1" WIDTH="100%">
 	            <TR BGCOLOR="#6C706D" ALIGN="CENTER">
-	            <TD COLSPAN="2"><b>phpBB Installer</b></TD>
+	            <TD COLSPAN="2"><b>MasterBB Installer</b></TD>
 	            </TR>
 	            <TR BGCOLOR="#2E4460" ALIGN="LEFT">
-	            <TD COLSPAN="2">Thank you for choosing phpBB. This install will take only a few minutes of your time and when it is complete you will
+	            <TD COLSPAN="2">Thank you for choosing MasterBB. This install will take only a few minutes of your time and when it is complete you will
 	                have a forum that is ready to be posted to.<BR>The first step is to setup your database. In the form below please fill
 	                in all relevant areas of the form and press the 'next' button. SQLite uses the server-configured data file and ignores
 	                the MariaDB connection fields.
@@ -877,7 +877,7 @@ else {  // First screen
 	            </TR>
 	            <TR>
                     <TD BGCOLOR="#6C706D">Database Name:</TD>
-	            <TD BGCOLOR="#2E4460"><INPUT TYPE="TEXT" NAME="dbname" SIZE="30" VALUE="phpBB"></TD>
+	            <TD BGCOLOR="#2E4460"><INPUT TYPE="TEXT" NAME="dbname" SIZE="30" VALUE="phpbb"></TD>
 	            <TR>
 	            <TD BGCOLOR="#6C706D">Database User name:</TD>
 	            <TD BGCOLOR="#2E4460"><INPUT TYPE="TEXT" NAME="dbuser" SIZE="30" VALUE="root"></TD>

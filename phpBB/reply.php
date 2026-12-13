@@ -179,7 +179,7 @@ if($submit) {
       $subject = get_syslang_string($sys_lang, "l_notifysubj");
       $message = get_syslang_string($sys_lang, "l_notifybody");
       eval("\$message =\"$message\";");
-      mail($m[user_email], $subject, $message, "From: $email_from\r\nX-Mailer: phpBB $phpbbversion");
+      mail($m[user_email], $subject, $message, "From: $email_from\r\nX-Mailer: MasterBB " . MASTERBB_VERSION);
    }
 
 
