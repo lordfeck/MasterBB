@@ -389,7 +389,8 @@ The security characterization suite currently verifies these blocked cases:
 - sessions resist fixation, rotate on credential authentication, expire when
   idle, isolate per-browser logout, and carry modern cookie attributes;
 - successful installation permanently locks GET and POST, makes configuration
-  read-only, and survives web-container replacement;
+  read-only, and survives web-container replacement; interrupted SQLite setup
+  resumes after schema or administrator creation without recreating tables;
 - central security headers, server-version suppression, direct internal-file
   denial, and request-size limits are active;
 - invalid language choices, unsafe profile URLs, and traversing theme assets

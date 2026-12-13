@@ -34,6 +34,13 @@ that filesystem path.
 
 The web service is deliberately published on `127.0.0.1` only.
 
+The SQLite installer records progress in the database as each stage completes.
+If the browser session or web container is lost after schema creation or
+administrator creation, select SQLite again and the installer resumes at the
+first incomplete stage. It will not overwrite a partial or unfamiliar schema;
+because migrations are unsupported, reset the data volume if that diagnostic
+appears.
+
 ## Installer database settings
 
 For MariaDB, choose `MariaDB / MySQL` and use:

@@ -21,6 +21,58 @@
 include('extention.inc');
 include("functions.$phpEx");
 
+function installer_sqlite_progress($db)
+{
+	$expected_tables = array(
+		'access', 'auth_attempts', 'banlist', 'catagories', 'config',
+		'disallow', 'forum_access', 'forum_mods', 'forums',
+		'headermetafooter', 'posts', 'posts_text', 'priv_msgs', 'ranks',
+		'sessions', 'smiles', 'themes', 'topics', 'users', 'whosonline',
+		'words',
+	);
+	$result = db_query("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'", $db);
+	if (!$result) {
+		return array('state' => 'invalid', 'username' => '');
+	}
+	$tables = array();
+	foreach (db_fetch_all($result) as $row) {
+		$tables[] = (string) $row['name'];
+	}
+	sort($tables);
+	if (!$tables) {
+		return array('state' => 'empty', 'username' => '');
+	}
+	if ($tables !== $expected_tables) {
+		return array('state' => 'invalid', 'username' => '');
+	}
+
+	$seed_result = db_query(
+		'SELECT '
+		. '(SELECT COUNT(*) FROM users WHERE user_id = -1) AS anonymous_rows, '
+		. '(SELECT COUNT(*) FROM access) AS access_rows, '
+		. '(SELECT COUNT(*) FROM themes) AS theme_rows, '
+		. '(SELECT COUNT(*) FROM smiles) AS smile_rows',
+		$db
+	);
+	$seed = $seed_result ? db_fetch_array($seed_result) : false;
+	if (!$seed || (int) $seed['anonymous_rows'] !== 1 || (int) $seed['access_rows'] < 5
+		|| (int) $seed['theme_rows'] < 7 || (int) $seed['smile_rows'] < 31) {
+		return array('state' => 'invalid', 'username' => '');
+	}
+
+	$admin_result = db_query('SELECT username FROM users WHERE user_id = 1 AND user_level = 4', $db);
+	$admin = $admin_result ? db_fetch_array($admin_result) : false;
+	if (!$admin) {
+		return array('state' => 'schema', 'username' => '');
+	}
+	$config_result = db_query('SELECT config_id FROM config WHERE selected = 1', $db);
+	$configured = $config_result ? (bool) db_fetch_array($config_result) : false;
+	return array(
+		'state' => $configured ? 'options' : 'admin',
+		'username' => (string) $admin['username'],
+	);
+}
+
 $config_path = __DIR__ . "/config.$phpEx";
 $config_source = @file_get_contents($config_path);
 if (is_string($config_source) && str_contains($config_source, "define('PHPBB_INSTALLED', true);")) {
@@ -76,6 +128,8 @@ $hot = request_int('hot', 0, 'post');
 $ppp = request_int('ppp', 0, 'post');
 $tpp = request_int('tpp', 0, 'post');
 $language = request_string('language', 'english', 'post');
+$resume_admin = false;
+$resume_notice = '';
 
 if ($next === 'database' && !$done) {
 	if (!in_array($dbtype, array('mysql', 'sqlite'), true)) {
@@ -120,6 +174,26 @@ if ($next !== 'database' || $done) {
 	$dbuser = (string) ($install_database['dbuser'] ?? '');
 	$dbpass = (string) ($install_database['dbpass'] ?? '');
 }
+
+if ($next === 'database' && !$done && $dbtype === 'sqlite') {
+	$resume_db = db_connect($dbpath, '', '', 'sqlite');
+	if (!$resume_db) {
+		die('The SQLite database could not be inspected. Please verify the server storage settings.');
+	}
+	$progress = installer_sqlite_progress($resume_db);
+	if ($progress['state'] === 'invalid') {
+		die('The SQLite database contains an incomplete or unfamiliar schema. This clean-install-only port will not overwrite it; reset the phpbb-data volume before trying again.');
+	}
+	if ($progress['state'] === 'schema') {
+		$done = true;
+		$resume_notice = 'The existing SQLite schema and seed data are complete. Resuming with administrator creation.';
+	} else if ($progress['state'] === 'admin' || $progress['state'] === 'options') {
+		$next = 'user';
+		$resume_admin = true;
+		$username = $progress['username'];
+		$resume_notice = 'The existing SQLite schema and administrator are complete. Resuming with board configuration.';
+	}
+}
 ?>
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Strict//EN">
           <HTML>
@@ -130,6 +204,9 @@ if ($next !== 'database' || $done) {
   
   
 <?php
+if ($resume_notice !== '') {
+	echo '<P><B>' . html_escape($resume_notice) . '</B></P>';
+}
 if($next) {
    switch($next) {
     case 'database':
@@ -582,7 +659,8 @@ if($next) {
 	die("<font color=\"#FF0000\">The database connection failed. Please restart installation and verify the supplied settings.");
       if ($dbtype === 'mysql')
 	db_select_db("$dbname", $db);
-	 
+
+      if (!$resume_admin) {
       if($password == '' || $username == '' || $email == '')
 	die("Error - you did not fill in all the required fields, please go back and fill them in.");
 	  if (strlen($username) > 40 || strlen($email) > 50 || !forum_valid_email($email)
@@ -615,6 +693,7 @@ if($next) {
 	                         VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 4)";
       if(!$result = db_query_params($sql, array($username, $regdate, $email, $icq, $passwd, $occ, $intrest, $from, $website, $sig, $aim, (int) $sqlviewemail, $yim, $msnm), $db))
 	die("An error occurred while creating the administrator. Please go back and try again.");
+      }
       $color1 = "#6C706D";
       $color2 = "#2E4460";
 
@@ -631,7 +710,7 @@ if($next) {
 	<TD COLSPAN="2"><b>phpBB Installer</b></TD>
 	</TR>
 	<TR BGCOLOR="#2E4460" ALIGN="LEFT">
-	<TD COLSPAN="2">Administrator user, <b><?php echo html_escape($username) ?></b> has been created successfully. Next you must set some forum wide options.</TD>
+	<TD COLSPAN="2">Administrator user, <b><?php echo html_escape($username) ?></b>, is ready. Next you must set some forum wide options.</TD>
 	<TR BGCOLOR="<?php echo $color2?>" ALIGN="LEFT">
 	<TD>Site Name:</TD>
 	<TD><INPUT TYPE="TEXT" NAME="name" SIZE="30" MAXLENGTH="100" VALUE="This Site"></TD>
@@ -698,9 +777,16 @@ The Site Admin</TEXTAREA></TD>
 		die('One or more board settings are invalid. Please go back and correct them.');
 	  }
       
-      $sql = "INSERT INTO config (sitename, allow_html, allow_bbcode, allow_sig, hot_threshold, posts_per_page, topics_per_page, email_from, email_sig, selected, default_lang) ";
-      $sql .= "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?)";
-      $result = db_query_params($sql, array($name, 0, $bb, (int) $sig, $hot, $ppp, $tpp, $email_from, $email_sig, $language), $db);
+      $settings = array($name, 0, $bb, (int) $sig, $hot, $ppp, $tpp, $email_from, $email_sig, $language);
+      $existing_config = db_query('SELECT config_id FROM config WHERE selected = 1', $db);
+      $existing_config = $existing_config ? db_fetch_array($existing_config) : false;
+      if ($existing_config) {
+	 $sql = "UPDATE config SET sitename = ?, allow_html = ?, allow_bbcode = ?, allow_sig = ?, hot_threshold = ?, posts_per_page = ?, topics_per_page = ?, email_from = ?, email_sig = ?, default_lang = ? WHERE config_id = ?";
+	 $settings[] = (int) $existing_config['config_id'];
+      } else {
+	 $sql = "INSERT INTO config (sitename, allow_html, allow_bbcode, allow_sig, hot_threshold, posts_per_page, topics_per_page, email_from, email_sig, selected, default_lang) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?)";
+      }
+      $result = db_query_params($sql, $settings, $db);
       if (!$result) {
 	 die("Error - Cannot update the database.</FONT>");
       }

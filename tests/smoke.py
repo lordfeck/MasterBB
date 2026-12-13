@@ -177,14 +177,23 @@ def install(base_url: str, database: str) -> None:
         raise SmokeFailure("installer session: replacement database credentials did not rotate state")
     report("fresh database schema and seed data installed")
 
-    page = browser.request(
-        "install.php",
-        {
-            "next": "database",
-            "done": "1",
-        },
-    )
-    require(page, 'NAME="username"', "administrator form")
+    if database == "sqlite":
+        browser = Browser(base_url)
+        wait_for_installer(browser)
+        page = browser.request("install.php", database_fields)
+        require(page, "Resuming with administrator creation", "SQLite schema resume")
+        require(page, 'NAME="username"', "resumed administrator form")
+        reject(page, "Could not create table", "SQLite schema resume")
+        report("SQLite installation resumes after schema creation")
+    else:
+        page = browser.request(
+            "install.php",
+            {
+                "next": "database",
+                "done": "1",
+            },
+        )
+        require(page, 'NAME="username"', "administrator form")
 
     page = browser.request(
         "install.php",
@@ -199,6 +208,16 @@ def install(base_url: str, database: str) -> None:
     )
     require(page, f"Administrator user, <b>{ADMIN_NAME}</b>", "administrator creation")
     report("administrator created")
+
+    if database == "sqlite":
+        browser = Browser(base_url)
+        wait_for_installer(browser)
+        page = browser.request("install.php", database_fields)
+        require(page, "Resuming with board configuration", "SQLite administrator resume")
+        require(page, 'NAME="name"', "resumed board-configuration form")
+        require(page, ADMIN_NAME, "resumed administrator identity")
+        reject(page, "Could not create table", "SQLite administrator resume")
+        report("SQLite installation resumes after administrator creation")
 
     page = browser.request(
         "install.php",

@@ -178,7 +178,8 @@ Progress is tracked as focused, independently verified commits:
 - [x] SQLite provider — a fixed server-side data path, dedicated fresh-install
   schema, case-insensitive account identity, WAL mode, a busy timeout, private
   persistent storage, provider-neutral database assertions, simultaneous-client
-  coverage, and complete MariaDB/SQLite smoke and security matrices.
+  coverage, resumable schema/administrator installation stages, and complete
+  MariaDB/SQLite smoke and security matrices.
 
 ## Deferred presentation work: themes
 
