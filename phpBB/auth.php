@@ -62,10 +62,17 @@ if(@fopen($config_file_name, "a"))
 }
 
 // Make a database connection.
-if(!$db = @db_connect("$dbhost", "$dbuser", "$dbpasswd"))
-	die('<font size=+1>An Error Occured</font><hr>phpBB was unable to connect to the database. <BR>Please check $dbhost, $dbuser, and $dbpasswd in config.php.');
-if(!@db_select_db("$dbname",$db))
-	die("<font size=+1>An Error Occured</font><hr>phpBB was unable to find the database <b>$dbname</b> on your MySQL server. <br>Please make sure you ran the phpBB installation script.");
+$dbtype = isset($dbtype) ? strtolower((string) $dbtype) : 'mysql';
+$dbpath = isset($dbpath) ? (string) $dbpath : '';
+if ($dbtype === 'sqlite') {
+	$db = @db_connect($dbpath, '', '', 'sqlite');
+} else {
+	$db = @db_connect("$dbhost", "$dbuser", "$dbpasswd", 'mysql');
+}
+if(!$db)
+	die('<font size=+1>An Error Occured</font><hr>phpBB was unable to connect to the database. Please verify the installed database configuration.');
+if($dbtype === 'mysql' && !@db_select_db("$dbname",$db))
+	die('<font size=+1>An Error Occured</font><hr>phpBB was unable to select its database. Please make sure you ran the installation script.');
 
 if(is_banned($REMOTE_ADDR, "ip", $db))
   die($l_banned);
@@ -108,6 +115,7 @@ if($result = db_query($sql, $db)) {
       $default_lang = $myrow["default_lang"];
       $sys_lang = $default_lang;
    }
+	db_free_result($result);
 }
 if (!forum_valid_language($default_lang)) {
 	$default_lang = 'english';
@@ -194,7 +202,7 @@ if($override_user_themes == 1 || !$theme)
    $sql = "SELECT * FROM themes WHERE theme_default = 1";
    if(!$r = db_query($sql, $db))
    {
-   	die('<font size=+1>An Error Occured</font><hr>phpBB was unable to connect to the database. <BR>Please check $dbhost, $dbuser, and $dbpasswd in config.php.');
+		die('<font size=+1>An Error Occured</font><hr>phpBB was unable to retrieve its default theme from the database.');
    }
    if($theme = db_fetch_array($r))
    {
@@ -218,6 +226,7 @@ if($override_user_themes == 1 || !$theme)
       $TableWidth = $tablewidth;
       $reply_locked_image = $theme["replylocked_image"];
    }
+	db_free_result($r);
 }
 
 

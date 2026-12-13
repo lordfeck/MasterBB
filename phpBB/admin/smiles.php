@@ -106,11 +106,12 @@ if ($mode == '') {
 switch ($mode) {
  case 'view':
    if ($getsmiles = db_query("SELECT * FROM smiles")) {
-      if (($numsmiles = db_num_rows($getsmiles)) == "0") {
+	  $smile_rows = db_fetch_all($getsmiles);
+      if (!$smile_rows) {
 	 echo "<font face=\"$FontFace\" size=2>No smiles currently. <a href='$PHP_SELF?mode=add'>Click here</a> to add some.</font>";
       } else {
 	 echo "<table border=0 cellspacing=1 cellpadding=3><tr><td bgcolor=\"$color1\"><font face=\"$FontFace\" size=2>Code</font></td><td bgcolor='$color2'><font face=\"$FontFace\" size=2>Smile</font></td><td bgcolor='$color1'>&nbsp;</td><td bgcolor='$color2'>&nbsp;</td></tr>";
-	 while ($smiles = db_fetch_array($getsmiles)) {
+	 foreach ($smile_rows as $smiles) {
 	    echo "<tr><td bgcolor='$color1'><font face=\"$FontFace\" size=2>" . html_escape($smiles[code]) . "</font></td><td bgcolor='$color2'><img src=\"" . html_web_url($url_smiles . '/' . $smiles[smile_url], true) . "\"></td><td bgcolor='$color1'><a href=\"$PHP_SELF?mode=edit&id=$smiles[id]\">Edit</a></td><td bgcolor='$color2'><a href=\"$PHP_SELF?mode=delete&id=$smiles[id]\">Delete</a></td></tr>";
 	 }
 	 echo "</table>";
@@ -222,11 +223,12 @@ echo "</TR></table></TD></TR></TABLE>";
       
       if ($getsmiles = db_query("SELECT * FROM smiles")) {
 	 echo "Please select a smile from the pile below.";
-	 if (($numsmiles = db_num_rows($getsmiles)) == "0") {
+	 $smile_rows = db_fetch_all($getsmiles);
+	 if (!$smile_rows) {
 	    echo "<font face=\"$FontFace\" size=2>No smiles currently. <a href='$PHP_SELF?mode=add'>Click here</a> to add some.</font>";
 	 } else {
 	    echo "<form method=post action=\"$PHP_SELF\"><input type='hidden' name='mode' value='edit'>";
-	    while ($smiles = db_fetch_array($getsmiles)) {
+	    foreach ($smile_rows as $smiles) {
 	       
 	       echo "<input type=\"radio\" name=\"smile\" value=\"$smiles[id]\">&nbsp;&nbsp;<img src=\"" . html_web_url($url_smiles . '/' . $smiles[smile_url], true) . "\">&nbsp;&nbsp;" . html_escape($smiles[code]) . "&nbsp;&nbsp;&nbsp;&nbsp;\n";
 	       
@@ -253,13 +255,13 @@ echo "</TR></table></TD></TR></TABLE>";
    if (!$submit) {
       if ($getsmiles = db_query("SELECT * FROM smiles")) {
 	 echo "Please select a smile from the pile below.";
-	 
-	 if (($numsmiles = db_num_rows($getsmiles)) == "0") {
+	 $smile_rows = db_fetch_all($getsmiles);
+	 if (!$smile_rows) {
 	    echo "<font face=\"$FontFace\" size=2>No smiles currently. <a href='$PHP_SELF?mode=add'>Click here</a> to add some.</font>";
 	 } else {
 	    echo "<form method=post action=\"$PHP_SELF\"><input type='hidden' name='mode' value='delete'>";
 	    $count = 1;
-	    while ($smiles = db_fetch_array($getsmiles)) {
+	    foreach ($smile_rows as $smiles) {
 	       
 	       echo "<input type=\"radio\" name=\"smile\" value=\"$smiles[id]\">&nbsp;&nbsp;<img src=\"" . html_web_url($url_smiles . '/' . $smiles[smile_url], true) . "\">&nbsp;&nbsp;" . html_escape($smiles[code]) . "&nbsp;&nbsp;&nbsp;&nbsp;\n";
 	       echo "<input type='hidden' name='smile_id' value='$smiles[id]'>";

@@ -19,9 +19,11 @@ services:
       MASTERBB_AUTH_WINDOW_SECONDS: ${MASTERBB_AUTH_WINDOW_SECONDS:-900}
       MASTERBB_AUTH_ACCOUNT_FAILURES: ${MASTERBB_AUTH_ACCOUNT_FAILURES:-5}
       MASTERBB_AUTH_NETWORK_FAILURES: ${MASTERBB_AUTH_NETWORK_FAILURES:-30}
+      MASTERBB_SQLITE_PATH: ${MASTERBB_SQLITE_PATH:-/var/lib/masterbb/data/masterbb.sqlite}
       MASTERBB_TEST_MAIL_LOG: ${MASTERBB_TEST_MAIL_LOG:-}
     volumes:
       - phpbb-config:/var/lib/masterbb
+      - phpbb-data:/var/lib/masterbb/data
     restart: unless-stopped
 
   db:
@@ -43,3 +45,4 @@ services:
 volumes:
   phpbb-db:
   phpbb-config:
+  phpbb-data:

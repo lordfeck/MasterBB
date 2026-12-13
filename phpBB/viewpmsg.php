@@ -76,11 +76,12 @@ if (!$submit && !$user_logged_in) {
 </TR>
 
 <?php
-	if (!db_num_rows($resultID)) {
+	$messages = db_fetch_all($resultID);
+	if (!$messages) {
 		echo "<TD BGCOLOR=\"$color1\" colspan = 2 ALIGN=CENTER>$l_nopmsgs</TD></TR>\n";
 	}
 	
-	while ($myrow = db_fetch_array($resultID)) {
+	foreach ($messages as $myrow) {
 
 		echo "<TR BGCOLOR=\"$color2\" ALIGN=\"LEFT\">\n";
 		$posterdata = get_userdata_from_id($myrow[from_userid], $db);

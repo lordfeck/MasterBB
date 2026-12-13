@@ -45,8 +45,8 @@ $pagetype = "index";
 if($submit) {
    $sql = "SELECT * FROM posts WHERE post_id = ?";
    if (!$result = db_query_params($sql, array($post_id), $db)) die($err_db_retrieve_data);
-   if (db_num_rows($result) <= 0) die($err_db_retrieve_data);
    $myrow = db_fetch_array($result);
+   if (!$myrow) die($err_db_retrieve_data);
 
    $poster_id = $myrow[poster_id];
    $forum_id = $myrow[forum_id];

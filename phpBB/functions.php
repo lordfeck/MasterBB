@@ -919,7 +919,12 @@ function forum_record_auth_attempt($action, $account, $network, $succeeded, $db)
 	$count_row = $count_result ? db_fetch_array($count_result) : false;
 	$excess = $count_row ? (int) $count_row['total'] - 10000 : 0;
 	if ($excess > 0) {
-		db_query_params('DELETE FROM auth_attempts ORDER BY attempt_id ASC LIMIT ?', array($excess), $db);
+		db_query_params(
+			'DELETE FROM auth_attempts WHERE attempt_id IN '
+			. '(SELECT attempt_id FROM (SELECT attempt_id FROM auth_attempts ORDER BY attempt_id ASC LIMIT ?) oldest)',
+			array($excess),
+			$db
+		);
 	}
 	forum_audit_auth_event($action, $succeeded ? 'success' : 'failure', $account_key, $network_key);
 }
@@ -960,13 +965,14 @@ function check_user_pw($username, $password, $db) {
  * Returns a count of the given userid's private messages.
  */
 function get_pmsg_count($user_id, $db) {
-	$sql = "SELECT msg_id FROM priv_msgs WHERE (to_userid = ?)";
+	$sql = "SELECT COUNT(*) AS total FROM priv_msgs WHERE (to_userid = ?)";
 	$resultID = db_query_params($sql, array((int) $user_id), $db);
 	if (!$resultID) {
 		echo db_error() . "<br>";
 		die("Error doing DB query in get_pmsg_count");
 	}
-	return db_num_rows($resultID);
+	$row = db_fetch_array($resultID);
+	return $row ? (int) $row['total'] : 0;
 } // get_pmsg_count()
 
 
@@ -981,7 +987,7 @@ function check_username($username, $db) {
 		echo db_error() . "<br>";
 		die("Error doing DB query in check_username()");
 	}
-	return db_num_rows($resultID);
+	return db_fetch_array($resultID) ? 1 : 0;
 } // check_username()
 
 
@@ -1856,7 +1862,7 @@ function is_banned($ipuser, $type, $db) {
     case "username":
       $sql = "SELECT ban_userid FROM banlist WHERE ban_userid = ?";
       if($r = db_query_params($sql, array((int) $ipuser), $db)) {
-	 if(db_num_rows($r) > 0)
+	 if(db_fetch_array($r))
 	   return(TRUE);
       }
       break;

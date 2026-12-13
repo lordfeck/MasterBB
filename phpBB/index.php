@@ -33,7 +33,12 @@ $sql = "SELECT c.* FROM catagories c, forums f
 	 ORDER BY c.cat_order";
 if(!$result = db_query($sql, $db))
 	error_die("Unable to get categories from the database.");
-$total_categories = db_num_rows($result);
+$categories = array();
+while($cat_row = db_fetch_array($result))
+{
+	$categories[] = $cat_row;
+}
+$total_categories = count($categories);
 
 ?>
 
@@ -55,11 +60,6 @@ if($total_categories)
      {
 	$viewcat = -1;
      }
-   while($cat_row = db_fetch_array($result))
-     {
-	$categories[] = $cat_row;
-     }
-
    $limit_forums = "";
    $forum_params = array();
    if($viewcat != -1)

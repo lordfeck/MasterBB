@@ -46,10 +46,12 @@ forum_csrf_require_valid_post();
 
 $next = request_string('next', '', 'post');
 $done = request_present('done', 'post');
+$dbtype = request_string('dbtype', 'mysql', 'post');
 $dbserver = request_string('dbserver', '', 'post');
 $dbname = request_string('dbname', '', 'post');
 $dbuser = request_string('dbuser', '', 'post');
 $dbpass = request_string('dbpass', '', 'post');
+$dbpath = '';
 $username = request_string('username', '', 'post');
 $password = request_string('password', '', 'post');
 $password_rep = request_string('password_rep', '', 'post');
@@ -75,20 +77,44 @@ $ppp = request_int('ppp', 0, 'post');
 $tpp = request_int('tpp', 0, 'post');
 $language = request_string('language', 'english', 'post');
 
-if ($next === 'database' && !$done && $dbserver !== '' && $dbname !== '' && $dbuser !== '') {
-	if (strlen($dbserver) > 255 || strlen($dbname) > 64 || strlen($dbuser) > 128 || strlen($dbpass) > 255) {
-		die('The supplied database settings are invalid.');
+if ($next === 'database' && !$done) {
+	if (!in_array($dbtype, array('mysql', 'sqlite'), true)) {
+		die('The selected database type is not supported.');
+	}
+	if ($dbtype === 'sqlite') {
+		$dbpath = (string) (getenv('MASTERBB_SQLITE_PATH') ?: '/var/lib/masterbb/data/masterbb.sqlite');
+		if ($dbpath === '' || $dbpath[0] !== '/' || strlen($dbpath) > 4096) {
+			die('The server SQLite database path is invalid.');
+		}
+		$install_database = array(
+			'dbtype' => 'sqlite',
+			'dbpath' => $dbpath,
+			'dbserver' => '',
+			'dbname' => '',
+			'dbuser' => '',
+			'dbpass' => '',
+		);
+	} else {
+		if ($dbserver === '' || $dbname === '' || $dbuser === '' || strlen($dbserver) > 255
+			|| strlen($dbname) > 64 || strlen($dbuser) > 128 || strlen($dbpass) > 255) {
+			die('The supplied database settings are invalid.');
+		}
+		$install_database = array(
+			'dbtype' => 'mysql',
+			'dbpath' => '',
+			'dbserver' => $dbserver,
+			'dbname' => $dbname,
+			'dbuser' => $dbuser,
+			'dbpass' => $dbpass,
+		);
 	}
 	session_regenerate_id(true);
-	$_SESSION['install_database'] = array(
-		'dbserver' => $dbserver,
-		'dbname' => $dbname,
-		'dbuser' => $dbuser,
-		'dbpass' => $dbpass,
-	);
+	$_SESSION['install_database'] = $install_database;
 }
 if ($next !== 'database' || $done) {
 	$install_database = $_SESSION['install_database'] ?? array();
+	$dbtype = (string) ($install_database['dbtype'] ?? 'mysql');
+	$dbpath = (string) ($install_database['dbpath'] ?? '');
 	$dbserver = (string) ($install_database['dbserver'] ?? '');
 	$dbname = (string) ($install_database['dbname'] ?? '');
 	$dbuser = (string) ($install_database['dbuser'] ?? '');
@@ -110,27 +136,33 @@ if($next) {
       if(!$done) {
 	 echo "Testing DB Connection...";
 	 flush();
-	 if(!$db = db_connect("$dbserver", "$dbuser", "$dbpass"))
-	   die("<font color=\"#FF0000\">The database connection failed. Please verify the supplied settings and try again.");
-	 echo "<font color=\"#00FF00\">DB Connection Good!</FONT><BR>";
-	 flush();
-	 echo "Selected database $dbname...";
-	 flush();
-	 if(!db_valid_identifier($dbname))
-	   die("<font color=\"#FF0000\">Invalid database name. Please use only letters, numbers, and underscores.");
-	 if(!@db_select_db("$dbname", $db)) {
-	    echo "<font color=\"#FF0000\">Database could not be found</font><BR>";
-	    flush();
-	    echo "Attempting to create database $dbname...";
-	    flush();
-	    if(!$r = db_query("CREATE DATABASE `$dbname`", $db))
-	      die("<font color=\"#FF0000\">Error, count not select or create database $dbname, please create it manually or have your system administrator do it for you and try again.");
-	    db_select_db("$dbname", $db);
-	    echo "<font color=\"#00FF00\">Database Created!</font><BR>";
-	    flush();
+	 if ($dbtype === 'sqlite') {
+	   if(!$db = db_connect($dbpath, '', '', 'sqlite'))
+	     die("<font color=\"#FF0000\">The database connection failed. Please verify the server storage settings and try again.");
+	   echo "<font color=\"#00FF00\">SQLite Connection Good!</FONT><BR>";
+	 } else {
+	   if(!$db = db_connect("$dbserver", "$dbuser", "$dbpass", 'mysql'))
+	     die("<font color=\"#FF0000\">The database connection failed. Please verify the supplied settings and try again.");
+	   echo "<font color=\"#00FF00\">DB Connection Good!</FONT><BR>";
+	   flush();
+	   echo "Selected database " . html_escape($dbname) . "...";
+	   flush();
+	   if(!db_valid_identifier($dbname))
+	     die("<font color=\"#FF0000\">Invalid database name. Please use only letters, numbers, and underscores.");
+	   if(!@db_select_db("$dbname", $db)) {
+	      echo "<font color=\"#FF0000\">Database could not be found</font><BR>";
+	      flush();
+	      echo "Attempting to create database " . html_escape($dbname) . "...";
+	      flush();
+	      if(!$r = db_query("CREATE DATABASE `$dbname`", $db))
+	        die("<font color=\"#FF0000\">The database could not be selected or created. Please create it manually or ask your system administrator and try again.");
+	      db_select_db("$dbname", $db);
+	      echo "<font color=\"#00FF00\">Database Created!</font><BR>";
+	      flush();
+	   }
+	   else
+	     echo "<font color=\"#00FF00\">Database Selected!</font><BR>";
 	 }
-	 else
-	   echo "<font color=\"#00FF00\">Database Selected!</font><BR>";
 	 flush();
 	 echo "Creating phpBB tables an inserting default data...<BR>";
 	 flush();
@@ -361,6 +393,13 @@ if($next) {
                                                                       can_post tinyint(1) NOT NULL DEFAULT '0',
                                                                       PRIMARY KEY(forum_id, user_id))");
 
+	 if ($dbtype === 'sqlite') {
+	    require_once __DIR__ . '/install_schema.php';
+	    $tables = forum_install_sqlite_schema();
+	    if (!db_begin_transaction($db))
+	      die('<font color="#FF0000">Unable to start SQLite installation transaction.');
+	 }
+
 	 $ta_users_data = "INSERT INTO users (user_id, username, user_regdate) VALUES (-1, 'Anonymous', 'May 12, 1978')";
 	 $ta_access_data = array("INSERT INTO access VALUES (-1, 'Deleted')",
 				 "INSERT INTO access VALUES (1,'User')",
@@ -430,6 +469,8 @@ if($next) {
 	    if(!$r = db_query($ta_smile_data[$x], $db))
 	       die("<TD>Error, could not insert data into the access table. Reason: ". db_error() . "</TD></TR></TABLE>");
 	 }
+	 if ($dbtype === 'sqlite' && !db_commit($db))
+	   die('<TD>Error, could not commit the SQLite installation.</TD></TR></TABLE>');
 	 echo "<TD><font color=\"#00FF00\">[OK]</FONT></TD></TR>";
 	 echo "</TABLE>";
 
@@ -534,9 +575,13 @@ if($next) {
       }
       break;
     case 'user':
-      if(!$db = db_connect("$dbserver", "$dbuser", "$dbpass"))
+      $db = $dbtype === 'sqlite'
+	? db_connect($dbpath, '', '', 'sqlite')
+	: db_connect("$dbserver", "$dbuser", "$dbpass", 'mysql');
+      if(!$db)
 	die("<font color=\"#FF0000\">The database connection failed. Please restart installation and verify the supplied settings.");
-      db_select_db("$dbname", $db);
+      if ($dbtype === 'mysql')
+	db_select_db("$dbname", $db);
 	 
       if($password == '' || $username == '' || $email == '')
 	die("Error - you did not fill in all the required fields, please go back and fill them in.");
@@ -639,9 +684,13 @@ The Site Admin</TEXTAREA></TD>
 	
       break;
     case 'options':
-      if(!$db = db_connect("$dbserver", "$dbuser", "$dbpass"))
+      $db = $dbtype === 'sqlite'
+	? db_connect($dbpath, '', '', 'sqlite')
+	: db_connect("$dbserver", "$dbuser", "$dbpass", 'mysql');
+      if(!$db)
 	die("<font color=\"#FF0000\">The database connection failed. Please restart installation and verify the supplied settings.");
-      db_select_db("$dbname", $db);
+      if ($dbtype === 'mysql')
+	db_select_db("$dbname", $db);
 	  if (trim($name) === '' || strlen($name) > 100 || !forum_valid_email($email_from)
 		  || !forum_valid_language($language) || !in_array($bb, array(0, 1), true)
 		  || !in_array((int) $sig, array(0, 1), true) || $hot < 0 || $hot > 999
@@ -659,7 +708,9 @@ The Site Admin</TEXTAREA></TD>
       if(!strstr($config_file[count($config_file)-1], '?>') ) {  // Last line of config file shouldn't contain php closing tag.
 	 if(!$fp = fopen("./config.$phpEx", "a"))
 	   die("Error opening config.$phpEx, please check and make sure it exists in the same directory as this installation script and then try again.");
-	 $config_data = '$dbhost = ' . var_export($dbserver, true) . ';' . "\n".
+	 $config_data = '$dbtype = ' . var_export($dbtype, true) . ';' . "\n".
+	   '$dbpath = ' . var_export($dbpath, true) . ';' . "\n".
+	   '$dbhost = ' . var_export($dbserver, true) . ';' . "\n".
 	   '$dbname = ' . var_export($dbname, true) . ';' . "\n".
 	   '$dbuser = ' . var_export($dbuser, true) . ';' . "\n".
 	   '$dbpasswd = ' . var_export($dbpass, true) . ';' . "\n".
@@ -725,8 +776,13 @@ else {  // First screen
 	            <TR BGCOLOR="#2E4460" ALIGN="LEFT">
 	            <TD COLSPAN="2">Thank you for choosing phpBB. This install will take only a few minutes of your time and when it is complete you will
 	                have a forum that is ready to be posted to.<BR>The first step is to setup your database. In the form below please fill
-	                in all areas of the form and press the 'next' button.
+	                in all relevant areas of the form and press the 'next' button. SQLite uses the server-configured data file and ignores
+	                the MariaDB connection fields.
 	            </TD>
+	            </TR>
+	            <TR ALIGN="LEFT">
+                    <TD BGCOLOR="#6C706D">Database Type:</TD>
+	            <TD BGCOLOR="#2E4460"><SELECT NAME="dbtype"><OPTION VALUE="mysql">MariaDB / MySQL</OPTION><OPTION VALUE="sqlite">SQLite</OPTION></SELECT></TD>
 	            </TR>
 	            <TR ALIGN="LEFT">
                     <TD BGCOLOR="#6C706D">Database Server Address:</TD>
