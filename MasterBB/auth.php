@@ -35,6 +35,18 @@ if ($url_phpbb === '/phpBB' && str_starts_with($PHP_SELF, '/MasterBB/')) {
 	unset($setting);
 }
 
+// Setup owns the writable configuration until the installer writes its lock.
+$config_file_name = __DIR__ . "/config.$phpEx";
+if (!defined('PHPBB_INSTALLED')) {
+	if (!isset($url_phpbb, $phpbbversion) || isset($dbtype) || !is_readable($config_file_name)) {
+		http_response_code(503);
+		exit('MasterBB cannot load its configuration. Check config.php and its permissions.');
+	}
+	header('Cache-Control: no-store');
+	header('Location: ' . rtrim($url_phpbb, '/') . "/install.$phpEx", true, 303);
+	exit;
+}
+
 if (strpos(' ' . $PHP_SELF, $url_admin))
 {
 	include("../fix.$phpEx");
@@ -47,29 +59,19 @@ else
 forum_csrf_initialize($cookiepath, $cookiedomain, $cookiesecure);
 forum_csrf_require_valid_post();
 
-// Check if the config file is writable (shouldn't be!!)
-$config_file_name = "config.$phpEx";
-if(strstr($PHP_SELF, "admin"))
+if (is_writable($config_file_name))
 {
-   if(!strstr($PHP_SELF, "topicadmin"))
-   {
-     $config_file_name = "../config.$phpEx";
-	}
-}
-
-if(@fopen($config_file_name, "a"))
-{
+	http_response_code(503);
 	?>
-	The config file is writable by the webserver. This is a major security risk
-	because anyone can change your server settings now by using the install script.<br><br>
+	MasterBB cannot start because the web server can write to config.<?php echo $phpEx?>.<br><br>
 
-	MasterBB will not be able to run until this is fixed. On unix systems this can be done
-	with the following command:<br><br>
+	In the default Docker setup, the web server owns this file. Both 600 and 644
+	allow the owner to write. Run this command on the Docker host to make the file read-only:
+	<pre>docker exec masterbb-phpbb-1 chmod 400 /var/www/html/MasterBB/config.<?php echo $phpEx?></pre>
 
-	<pre>chmod 644 config.<?php echo $phpEx?></pre>
-
-	Or use your FTP program to do this.<br>
-	Switch on the 'read-only' attribute if you are running the script on a Windows machine.<br>
+	If your container has a different name, substitute it for masterbb-phpbb-1.<br>
+	For other installations, give the web server read access only to the configuration file.<br><br>
+	Refresh this page after changing the permissions.
 
 	<?php
 	exit();

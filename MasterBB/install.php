@@ -79,6 +79,18 @@ if (is_string($config_source) && str_contains($config_source, "define('PHPBB_INS
 	http_response_code(403);
 	die('This board is already installed. The web installer is permanently locked.');
 }
+if (!is_string($config_source) || !str_contains($config_source, '$phpbbversion') ||
+    preg_match('/^\s*\$dbtype\s*=/m', $config_source)) {
+	http_response_code(503);
+	exit('MasterBB cannot verify the configuration. Check config.php and its permissions before running setup.');
+}
+if (!is_writable($config_path)) {
+	http_response_code(503);
+	exit('MasterBB setup is incomplete. The web server needs temporary write access to config.php.<br>
+	For the default Docker setup, run this command on the host:
+	<pre>docker exec masterbb-phpbb-1 chmod 600 /var/www/html/MasterBB/config.php</pre>
+	Refresh this page to continue. The installer will set the file to read-only when setup finishes.');
+}
 
 session_name('phpBBinstall');
 ini_set('session.use_strict_mode', '1');
@@ -122,11 +134,10 @@ $msnm = request_string('msnm', '', 'post');
 $name = request_string('name', '', 'post');
 $email_from = request_string('email_from', '', 'post');
 $email_sig = request_string('email_sig', '', 'post');
-$html = request_int('html', 0, 'post');
-$bb = request_int('bb', 0, 'post');
-$hot = request_int('hot', 0, 'post');
-$ppp = request_int('ppp', 0, 'post');
-$tpp = request_int('tpp', 0, 'post');
+$bb = request_string('bb', '', 'post');
+$hot = request_string('hot', '', 'post');
+$ppp = request_string('ppp', '', 'post');
+$tpp = request_string('tpp', '', 'post');
 $language = request_string('language', 'english', 'post');
 $resume_admin = false;
 $resume_notice = '';
@@ -149,10 +160,13 @@ if ($next === 'database' && !$done) {
 			'dbpass' => '',
 		);
 	} else {
-		if ($dbserver === '' || $dbname === '' || $dbuser === '' || strlen($dbserver) > 255
-			|| strlen($dbname) > 64 || strlen($dbuser) > 128 || strlen($dbpass) > 255) {
-			die('The supplied database settings are invalid.');
+		foreach ([['Database Server Address', $dbserver, 255], ['Database Name', $dbname, 64],
+			['Database Username', $dbuser, 128]] as [$label, $value, $limit]) {
+			if (trim($value) === '' || strlen($value) > $limit)
+				die("$label is required and must be at most $limit bytes. Please go back and try again.");
 		}
+		if (strlen($dbpass) > 255)
+			die('Database Password must be at most 255 bytes. Please go back and try again.');
 		$install_database = array(
 			'dbtype' => 'mysql',
 			'dbpath' => '',
@@ -662,15 +676,20 @@ if($next) {
 	db_select_db("$dbname", $db);
 
       if (!$resume_admin) {
-      if($password == '' || $username == '' || $email == '')
-	die("Error - you did not fill in all the required fields, please go back and fill them in.");
-	  if (strlen($username) > 40 || strlen($email) > 50 || !forum_valid_email($email)
-		  || (trim($website) !== 'http://' && !forum_valid_web_url($website))
-		  || strlen($sig) > 255 || strlen($occ) > 100 || strlen($intrest) > 150
-		  || strlen($from) > 100 || strlen($icq) > 15 || strlen($aim) > 18
-		  || strlen($yim) > 25 || strlen($msnm) > 25) {
-		die('One or more administrator profile fields are invalid. Please go back and correct them.');
-	  }
+      if (trim($username) === '')
+	die('Administrator Username is required. Please go back and enter a username.');
+      if ($password === '')
+	die('Administrator Password is required. Please go back and enter a password.');
+      if (!forum_valid_email($email) || strlen($email) > 50)
+	die('Administrator Email Address must be a valid email address of at most 50 bytes. Please go back and try again.');
+      if (trim($website) !== 'http://' && !forum_valid_web_url($website))
+	die('Website Address must be an HTTP or HTTPS URL of at most 100 bytes. Please go back and correct it or leave it blank.');
+      foreach ([['Username', $username, 40], ['Signature', $sig, 255], ['Occupation', $occ, 100],
+	['Interests', $intrest, 150], ['Location', $from, 100], ['ICQ Number', $icq, 15],
+	['AIM Name', $aim, 18], ['Yahoo Messenger', $yim, 25], ['MSN Messenger', $msnm, 25]] as [$label, $value, $limit]) {
+	if (strlen($value) > $limit)
+		die("$label must be at most $limit bytes. Please go back and shorten it.");
+      }
       
       if($password != $password_rep)
 	die("The passwords you entered do not match. Please go back and try again");
@@ -695,10 +714,35 @@ if($next) {
       if(!$result = db_query_params($sql, array($username, $regdate, $email, $icq, $passwd, $occ, $intrest, $from, $website, $sig, $aim, (int) $sqlviewemail, $yim, $msnm), $db))
 	die("An error occurred while creating the administrator. Please go back and try again.");
       }
+      $name = 'This Site';
+      $email_from = 'webmaster@example.com';
+      $email_sig = "Yours Truly,\n\nThe Site Admin";
+      $bb = $sig = '1';
+      $hot = $ppp = '15';
+      $tpp = '50';
+      $language = 'english';
+      // Fall through to the same form used for validation retries.
+    case 'options':
+      $errors = [];
+      if (trim($name) === '' || strlen($name) > 100)
+	$errors[] = 'Site Name is required and must be at most 100 bytes.';
+      if (!forum_valid_email($email_from))
+	$errors[] = 'Email From Address must be a valid email address of at most 100 bytes, such as webmaster@example.com.';
+      if (!forum_valid_language($language))
+	$errors[] = 'Forum Language must be selected from the list.';
+      if (!in_array($bb, ['0', '1'], true))
+	$errors[] = 'Allow BBCode requires Yes or No.';
+      if (!in_array($sig, ['0', '1'], true))
+	$errors[] = 'Allow Signatures requires Yes or No.';
+      foreach ([['Hot Topic Threshold', $hot, 0, 999], ['Posts per Page', $ppp, 1, 100],
+	['Topics per Forum', $tpp, 1, 100]] as [$label, $value, $min, $max]) {
+	if (!preg_match('/^[0-9]{1,3}$/D', $value) || (int) $value < $min || (int) $value > $max)
+		$errors[] = "$label must be a whole number from $min to $max.";
+      }
+      if ($next !== 'options' || $errors) {
       $color1 = "#6C706D";
       $color2 = "#2E4460";
-
-      $lang_select = language_select("english", "language");
+      $lang_select = language_select($language, "language");
 
       
 ?>
@@ -711,20 +755,23 @@ if($next) {
 	<TD COLSPAN="2"><b>MasterBB Installer</b></TD>
 	</TR>
 	<TR BGCOLOR="#2E4460" ALIGN="LEFT">
-	<TD COLSPAN="2">Administrator user, <b><?php echo html_escape($username) ?></b>, is ready. Next you must set some forum wide options.</TD>
+	<TD COLSPAN="2"><?php if ($errors) {
+		echo '<b>Please correct the following settings</b><ul>';
+		foreach ($errors as $error) echo '<li>' . html_escape($error) . '</li>';
+		echo '</ul>';
+	} else { ?>Administrator user, <b><?php echo html_escape($username) ?></b>, is ready. Next, set the forum options.<?php } ?></TD>
+	</TR>
 	<TR BGCOLOR="<?php echo $color2?>" ALIGN="LEFT">
 	<TD>Site Name:</TD>
-	<TD><INPUT TYPE="TEXT" NAME="name" SIZE="30" MAXLENGTH="100" VALUE="This Site"></TD>
+	<TD><INPUT TYPE="TEXT" NAME="name" SIZE="30" MAXLENGTH="100" VALUE="<?= html_escape($name) ?>"></TD>
 	</TR>
 	<TR BGCOLOR="<?php echo $color2?>" ALIGN="LEFT">
 	<TD>Email From Address:<br><font size="-1"><i>(This is the email address that will appear on all emails sent by the forums)</i></td>
-	<TD><INPUT TYPE="TEXT" NAME="email_from" SIZE="30" MAXLENGTH="100" VALUE="webmaster@<?php echo $SERVER_NAME?>"></TD>
+	<TD><INPUT TYPE="TEXT" NAME="email_from" SIZE="30" MAXLENGTH="100" VALUE="<?= html_escape($email_from) ?>"><br>Use your own sender address before enabling email.</TD>
 	</TR>         
 	<TR BGCOLOR="<?php echo $color2?>" ALIGN="LEFT">
 	<TD>Email Signature:<br><font size="-1"><i>(This is the email signature that will appear at the end of all emails sent by the forums)</i>
-	<TD><TEXTAREA NAME="email_sig" ROWS="5" COLS="15">Yours Truly,
-	
-The Site Admin</TEXTAREA></TD>                                                    
+	<TD><TEXTAREA NAME="email_sig" ROWS="5" COLS="15"><?= html_escape($email_sig) ?></TEXTAREA></TD>
 	</TR>  
 	<TR BGCOLOR="<?php echo $color2?>" ALIGN="LEFT">
 	<TD>Raw HTML:</TD>
@@ -732,23 +779,23 @@ The Site Admin</TEXTAREA></TD>
 	</TR>
 	<TR BGCOLOR="<?php echo $color2?>" ALIGN="LEFT">
 	<TD>Allow BBCode:</TD>
-	<TD><INPUT TYPE="RADIO" NAME="bb" VALUE="1"CHECKED> Yes <INPUT TYPE="RADIO" NAME="bb" VALUE="0"> No</TD>
+	<TD><INPUT TYPE="RADIO" NAME="bb" VALUE="1"<?= $bb === '1' ? ' CHECKED' : '' ?>> Yes <INPUT TYPE="RADIO" NAME="bb" VALUE="0"<?= $bb === '0' ? ' CHECKED' : '' ?>> No</TD>
 	</TR>                    
 	<TR BGCOLOR="<?php echo $color2?>" ALIGN="LEFT">
 	<TD>Allow Signatures:</TD>
-	<TD><INPUT TYPE="RADIO" NAME="sig" VALUE="1" CHECKED> Yes <INPUT TYPE="RADIO" NAME="sig" VALUE="0"> No</TD>
+	<TD><INPUT TYPE="RADIO" NAME="sig" VALUE="1"<?= $sig === '1' ? ' CHECKED' : '' ?>> Yes <INPUT TYPE="RADIO" NAME="sig" VALUE="0"<?= $sig === '0' ? ' CHECKED' : '' ?>> No</TD>
 	</TR>
 	<TR BGCOLOR="<?php echo $color2?>" ALIGN="LEFT">
 	<TD>Hot Topic Threshold:</FONT></TD>
-	<TD><INPUT TYPE="TEXT" NAME="hot" SIZE="3" MAXLENGTH="3" VALUE="15"></TD>
+	<TD><INPUT TYPE="TEXT" NAME="hot" SIZE="3" MAXLENGTH="3" VALUE="<?= html_escape($hot) ?>"></TD>
 	</TR>
 	<TR BGCOLOR="<?php echo $color2?>" ALIGN="LEFT">
 	<TD>Posts per Page:</FONT><br></TD>
-	<TD><INPUT TYPE="TEXT" NAME="ppp" SIZE="3" MAXLENGTH="3" VALUE="15"></TD>
+	<TD><INPUT TYPE="TEXT" NAME="ppp" SIZE="3" MAXLENGTH="3" VALUE="<?= html_escape($ppp) ?>"></TD>
 	</TR>
 	<TR BGCOLOR="<?php echo $color2?>" ALIGN="LEFT">
 	<TD>Topics per Forum:</TD>
-	<TD><INPUT TYPE="TEXT" NAME="tpp" SIZE="3" MAXLENGTH="3" VALUE="50"></TD>
+	<TD><INPUT TYPE="TEXT" NAME="tpp" SIZE="3" MAXLENGTH="3" VALUE="<?= html_escape($tpp) ?>"></TD>
 	</TR>
 	<TR BGCOLOR="<?php echo $color2?>" ALIGN="LEFT">
 	<TD>Forum Language:</TD>
@@ -763,7 +810,7 @@ The Site Admin</TEXTAREA></TD>
 <?php	
 	
       break;
-    case 'options':
+      }
       $db = $dbtype === 'sqlite'
 	? db_connect($dbpath, '', '', 'sqlite')
 	: db_connect("$dbserver", "$dbuser", "$dbpass", 'mysql');
@@ -771,14 +818,8 @@ The Site Admin</TEXTAREA></TD>
 	die("<font color=\"#FF0000\">The database connection failed. Please restart installation and verify the supplied settings.");
       if ($dbtype === 'mysql')
 	db_select_db("$dbname", $db);
-	  if (trim($name) === '' || strlen($name) > 100 || !forum_valid_email($email_from)
-		  || !forum_valid_language($language) || !in_array($bb, array(0, 1), true)
-		  || !in_array((int) $sig, array(0, 1), true) || $hot < 0 || $hot > 999
-		  || $ppp < 1 || $ppp > 100 || $tpp < 1 || $tpp > 100) {
-		die('One or more board settings are invalid. Please go back and correct them.');
-	  }
       
-      $settings = array($name, 0, $bb, (int) $sig, $hot, $ppp, $tpp, $email_from, $email_sig, $language);
+      $settings = array($name, 0, (int) $bb, (int) $sig, (int) $hot, (int) $ppp, (int) $tpp, $email_from, $email_sig, $language);
       $existing_config = db_query('SELECT config_id FROM config WHERE selected = 1', $db);
       $existing_config = $existing_config ? db_fetch_array($existing_config) : false;
       if ($existing_config) {
@@ -840,16 +881,6 @@ The Site Admin</TEXTAREA></TD>
       }
 }
 else {  // First screen
-	if(!@fopen("config.$phpEx", "a")) {
-		echo "<h2>Notice!</h2><br>";
-		echo "The file config.$phpEx is not writable by the web server. In order for the install to proceed this needs to be changed<br>\n";
-		echo "You can do this on a Unix-based system by issuing the following command:<br>\n";
-		echo "<pre>chmod a+w config.$phpEx</pre>\n";
-		echo "If you do not have command line access to your webserver your FTP client should be able to change file permissions.<br>\n";
-		echo "Once you have changed the permissions on this file simply refresh this page and the install will proceed normally.<br>\n";
-		echo "Also, don't forget to remove the writable attribute after running install.$phpEx!!\n";
-		exit;
-	}
 
 ?>
 	<FORM METHOD="POST" ACTION="<?php echo $PHP_SELF ?>">

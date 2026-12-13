@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import http.cookiejar
+import re
 import sys
 import time
 import urllib.error
@@ -113,10 +114,10 @@ def wait_for_installer(browser: Browser) -> None:
     last_error: Exception | None = None
     while time.monotonic() < deadline:
         try:
-            page = browser.request("install.php")
+            page = browser.request("")
             require(page, "Database Server Address", "installer readiness")
             require(page, 'NAME="_csrf"', "installer CSRF form injection")
-            report("legacy Apache and installer are ready")
+            report("uninstalled forum redirects to setup")
             return
         except (SmokeFailure, OSError) as error:
             last_error = error
@@ -127,6 +128,7 @@ def wait_for_installer(browser: Browser) -> None:
 def install(base_url: str, database: str) -> None:
     browser = Browser(base_url)
     wait_for_installer(browser)
+    require(browser.request("admin/index.php"), "MasterBB Installer", "uninstalled admin redirect")
     initial_install_cookie = browser.cookie("phpBBinstall")
     if initial_install_cookie is None:
         raise SmokeFailure("installer session: no server-side state cookie was issued")
@@ -219,22 +221,23 @@ def install(base_url: str, database: str) -> None:
         reject(page, "Could not create table", "SQLite administrator resume")
         report("SQLite installation resumes after administrator creation")
 
-    page = browser.request(
-        "install.php",
-        {
-            "next": "options",
-            "name": "Smoke Board",
-            "email_from": "admin@example.test",
-            "email_sig": "Smoke Board",
-            "html": "1",
-            "bb": "1",
-            "sig": "1",
-            "hot": "15",
-            "ppp": "15",
-            "tpp": "50",
-            "language": "english",
-        },
-    )
+    options = {"next": "options", "email_sig": "Smoke Board", "html": "0", "language": "english"}
+    for field in ("email_from", "name", "hot", "ppp", "tpp", "bb", "sig"):
+        checked = " CHECKED" if field in ("bb", "sig") else ""
+        match = re.search(fr'NAME="{field}"[^>]*VALUE="([^"]*)"{checked}', page)
+        if not match:
+            raise SmokeFailure(f"Missing board default for {field}")
+        options[field] = match.group(1)
+    if options["email_from"] != "webmaster@example.com":
+        raise SmokeFailure("Unexpected default sender address")
+    page = browser.request("install.php", dict(options, email_from="webmaster@localhost",
+                           name="Fish & Chips", hot="bad", ppp="0", tpp="101", bb="0"))
+    for field in ("Email From Address", "Hot Topic Threshold", "Posts per Page", "Topics per Forum"):
+        require(page, f"<li>{field}", "field-specific board error")
+    require(page, 'VALUE="Fish &amp; Chips"', "retained site name")
+    require(page, 'NAME="bb" VALUE="0" CHECKED', "retained BBCode choice")
+    options["name"] = "Smoke Board"  # Also used by the concurrency checks.
+    page = browser.request("install.php", options)
     require(page, "successfully installed MasterBB", "board configuration")
     if browser.cookie("phpBBinstall") is not None:
         raise SmokeFailure("installer session: successful setup did not clear server-side state")

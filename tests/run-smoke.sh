@@ -38,6 +38,11 @@ echo "Starting isolated $database smoke stack $project_name on port $smoke_port"
 compose up -d --build
 
 base_url="http://127.0.0.1:$smoke_port/MasterBB"
+config=/var/www/html/MasterBB/config.php
+compose exec -T phpbb chmod 400 "$config"
+curl -sS --retry 10 --retry-connrefused --retry-delay 1 -L "$base_url/" | grep -F 'chmod 600' >/dev/null
+compose exec -T phpbb chmod 600 "$config"
+echo "ok - read-only unfinished setup gives recovery instructions"
 python3 "$repo_dir/tests/smoke.py" --base-url "$base_url" --database "$database" install
 config_mode=$(compose exec -T phpbb stat -Lc '%a' /var/www/html/MasterBB/config.php)
 if [ "$config_mode" != "400" ]; then

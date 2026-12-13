@@ -18,7 +18,20 @@ been removed.
 docker compose up --build
 ```
 
-Then open <http://localhost:8080/MasterBB/install.php>.
+Open <http://localhost:8080/MasterBB/>. An unfinished board redirects to
+the installer. Keep setup private until you have created the administrator
+account and completed board configuration.
+
+If setup reports a read-only configuration, the default Docker container
+needs temporary owner write access. Run this only for an unfinished setup
+and refresh the page.
+
+```sh
+docker exec masterbb-phpbb-1 chmod 600 /var/www/html/MasterBB/config.php
+```
+
+Setup locks the installer and changes the file to mode `400` on completion.
+An installed board with a database connection error stays locked.
 
 The Docker image redirects old `/phpBB` links to `/MasterBB`. Rebuild the
 image with the existing volumes and update any explicit `MASTERBB_PUBLIC_URL`
