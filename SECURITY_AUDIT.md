@@ -350,6 +350,9 @@ are operational or inherent in retaining this codebase:
   left to an HTTPS edge/browser;
 - database-backed throttling is per installation and is not a substitute for
   edge rate limits, bot controls, or distributed abuse detection;
+- SQLite is suitable only for a single application replica on local persistent
+  storage. WAL mode and a busy timeout reduce ordinary contention but do not
+  turn its single-writer design into a clustered or write-heavy database;
 - the built-in mail path depends on external transport configuration and its
   delivery, reputation, and monitoring controls;
 - container, proxy, database, host, backup, and dependency patching remain
@@ -392,7 +395,12 @@ The security characterization suite currently verifies these blocked cases:
 - invalid language choices, unsafe profile URLs, and traversing theme assets
   are rejected; and
 - repeated login and password-reset requests receive HTTP 429 with bounded
-  per-account and per-network state.
+  per-account and per-network state;
+- MariaDB and SQLite both complete the fresh-install workflow, account identity
+  remains case-insensitive, and provider-neutral database assertions inspect
+  stored security state; and
+- a simultaneous-client regression check exercises session, online-presence,
+  and authentication writes without lock failures.
 
 The suite now reports zero known-open findings. It remains regression evidence,
 not a security certification; the residual risks above and deployment controls

@@ -7,8 +7,8 @@ being modernised.
 The current compatibility milestone runs on:
 
 - Apache 2.4 and PHP 8.4
-- MariaDB 11.4
-- PDO MySQL for database access
+- MariaDB 11.4 or SQLite 3
+- PDO MySQL and PDO SQLite for database access
 
 Only fresh installations are supported. The historical upgrade scripts have
 been removed.
@@ -21,11 +21,22 @@ docker compose up --build
 
 Then open <http://localhost:8080/phpBB/install.php>.
 
+For the single-container SQLite deployment, use:
+
+```sh
+docker compose -f docker-compose.sqlite.yml up --build
+```
+
+Then choose SQLite on the installer's first screen. The database is stored at
+the server-controlled `MASTERBB_SQLITE_PATH`, which defaults to
+`/var/lib/masterbb/data/masterbb.sqlite`; a browser cannot choose or disclose
+that filesystem path.
+
 The web service is deliberately published on `127.0.0.1` only.
 
 ## Installer database settings
 
-Use:
+For MariaDB, choose `MariaDB / MySQL` and use:
 
 - Database server: `db`
 - Database name: `phpbb`
@@ -41,6 +52,11 @@ non-local deployment, then enter the matching non-root application credentials
 in the installer. Do not use the example passwords outside an isolated local
 environment.
 
+For SQLite, choose `SQLite`. The MariaDB fields on the deliberately simple
+historical form are ignored. SQLite is intended for one application container
+on local persistent storage; use MariaDB for multiple replicas, network
+filesystems, or sustained write-heavy traffic.
+
 ## After installation
 
 The installer keeps database credentials in a short-lived server-side session;
@@ -51,9 +67,11 @@ return HTTP 403. Removing `install.php` from a production image remains useful
 defense in depth, but is no longer the lock mechanism.
 
 Generated configuration is stored in the `phpbb-config` volume and therefore
-survives web-container replacement. Back up that volume alongside `phpbb-db`.
-Deleting either volume is destructive; this port supports fresh installations
-only and does not provide schema or data migrations.
+survives web-container replacement. SQLite data uses the separate
+`phpbb-data` volume; MariaDB uses `phpbb-db`. Back up the configuration plus
+the selected provider's data. Deleting these volumes is destructive; this port
+supports fresh installations only and does not provide schema or data
+migrations or cross-provider data conversion.
 
 ## Smoke tests
 
@@ -83,6 +101,13 @@ port or retain the stack for inspection:
 MASTERBB_SMOKE_PORT=18081 KEEP_SMOKE_STACK=1 ./tests/run-smoke.sh
 ```
 
+MariaDB is the default test provider. Run the identical workflow on SQLite
+with:
+
+```sh
+MASTERBB_DATABASE=sqlite ./tests/run-smoke.sh
+```
+
 ## Security characterization
 
 The companion negative suite starts another isolated fresh installation and
@@ -109,6 +134,16 @@ with:
 The script uses port `18081` by default and removes its isolated Compose
 project and volumes afterward. `MASTERBB_SECURITY_PORT` and
 `KEEP_SECURITY_STACK=1` provide the same overrides as the smoke runner.
+`MASTERBB_DATABASE=sqlite` runs the complete suite against SQLite. Release
+verification should run both providers:
+
+```sh
+./tests/run-security.sh
+MASTERBB_DATABASE=sqlite ./tests/run-security.sh
+```
+
+The security run also applies a small simultaneous-client workload. This is a
+locking regression check, not a capacity benchmark.
 
 ## HTTPS, proxies, sessions, and mail
 
@@ -153,8 +188,10 @@ be shorter than the idle lifetime.
 The supplied Compose file is a localhost development/reference deployment, not
 a complete Internet edge. Before public deployment:
 
-1. Use strong unique MariaDB root and application credentials and restrict the
-   application account to its database.
+1. For MariaDB, use strong unique root and application credentials and
+   restrict the application account to its database. For SQLite, keep the data
+   volume on local storage, run one application replica, and retain its `0700`
+   directory and `0600` database-file permissions.
 2. Put the service behind a maintained TLS reverse proxy; expose only that
    proxy, configure `MASTERBB_PUBLIC_URL`, and narrowly set
    `MASTERBB_TRUSTED_PROXIES` or force HTTPS mode when appropriate.
@@ -162,12 +199,14 @@ a complete Internet edge. Before public deployment:
    central security headers at the proxy rather than weakening them.
 4. Configure a real mail transport, centralized application/Apache logs, log
    rotation, monitoring, and alerting for repeated throttling/database events.
-5. Back up and restore-test both the MariaDB data and `phpbb-config` volumes.
-   Keep the generated configuration readable only by the web-service account.
+5. Back up and restore-test `phpbb-config` plus either MariaDB data or SQLite
+   data. Use SQLite's online backup API, `.backup`, or `VACUUM INTO` while the
+   board is live rather than copying only the main file and omitting its WAL.
+   Keep generated configuration readable only by the web-service account.
 6. Set CPU, memory, process, and upstream request/time limits in the chosen
    orchestrator, and keep PHP, Apache, the base image, and MariaDB patched.
-7. Run `./tests/run-smoke.sh` and `./tests/run-security.sh` against the exact
-   release image before promotion.
+7. Run the smoke and security suites for every database provider you deploy
+   against the exact release image before promotion.
 
 ## Reset everything
 
@@ -177,6 +216,9 @@ To discard the development database and start with a fresh installation:
 docker compose down -v
 docker compose up --build
 ```
+
+For SQLite, use the same commands with `-f docker-compose.sqlite.yml`. These
+commands destroy the selected Compose project's persistent board data.
 
 ## Security status
 

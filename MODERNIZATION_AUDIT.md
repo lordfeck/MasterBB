@@ -2,24 +2,25 @@
 
 ## Executive summary
 
-Yes: this codebase can run on modern PHP and MariaDB while retaining its
-simple, period presentation and operating model. The first compatibility
-milestone is now implemented and verified on PHP 8.4 and MariaDB 11.4.
+Yes: this codebase can run on modern PHP with MariaDB or SQLite while retaining
+its simple, period presentation and operating model. The compatibility port
+targets PHP 8.4, MariaDB 11.4, and SQLite 3.
 
 Security hardening is also feasible without redesigning the visible product,
 but it is a larger and more delicate body of work than the runtime port. The
 application currently must be treated as local-only and unsafe for exposure to
 untrusted users.
 
-SQLite is no longer in scope. Only fresh MariaDB installations are supported;
-the historical database upgrade scripts have been removed.
+Only fresh installations are supported. The historical database upgrade
+scripts have been removed, and no MariaDB-to-SQLite data converter is offered.
 
 ## Compatibility milestone: complete
 
 The port now:
 
-- uses the official PHP 8.4 Apache image and MariaDB 11.4;
-- replaces the removed `mysql_*` extension with a small PDO adapter;
+- uses the official PHP 8.4 Apache image with MariaDB 11.4 or SQLite 3;
+- replaces the removed `mysql_*` extension with a small dual-provider PDO
+  adapter;
 - normalises PHP opening tags so `short_open_tag` can remain disabled;
 - replaces removed PHP APIs including `each()`, `split()`, `ereg()`, and
   `eregi()`;
@@ -30,7 +31,7 @@ The port now:
 - removes obsolete migration scripts under the agreed fresh-install-only
   policy; and
 - adjusts fresh-install schema and insert behaviour for MariaDB's modern
-  strict defaults.
+  strict defaults and supplies a purpose-built SQLite schema.
 
 This deliberately is not yet a wholesale rewrite. The small database and
 request compatibility layers keep the behavioural change reviewable while the
@@ -174,6 +175,10 @@ Progress is tracked as focused, independently verified commits:
   throttling; deployment guidance; and a final residual-risk review. Fresh
   container replacement, smoke, and security suites pass with zero known-open
   characterization findings.
+- [x] SQLite provider — a fixed server-side data path, dedicated fresh-install
+  schema, case-insensitive account identity, WAL mode, a busy timeout, private
+  persistent storage, provider-neutral database assertions, simultaneous-client
+  coverage, and complete MariaDB/SQLite smoke and security matrices.
 
 ## Deferred presentation work: themes
 

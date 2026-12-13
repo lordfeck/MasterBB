@@ -124,7 +124,7 @@ def wait_for_installer(browser: Browser) -> None:
     raise SmokeFailure(f"installer did not become ready: {last_error}")
 
 
-def install(base_url: str) -> None:
+def install(base_url: str, database: str) -> None:
     browser = Browser(base_url)
     wait_for_installer(browser)
     initial_install_cookie = browser.cookie("phpBBinstall")
@@ -140,36 +140,40 @@ def install(base_url: str) -> None:
         raise SmokeFailure("installer CSRF rejection: expected HTTP 403")
 
     installer_secret = "installer-secret-must-not-echo"
-    page = browser.request(
-        "install.php",
-        {
-            "next": "database",
-            "dbserver": "db",
-            "dbname": "phpbb",
-            "dbuser": "invalid-installer-user",
-            "dbpass": installer_secret,
-        },
-    )
-    require(page, "database connection failed", "installer database error")
-    reject(page, installer_secret, "installer credential disclosure")
-    failed_install_cookie = browser.cookie("phpBBinstall")
-    if failed_install_cookie is None or failed_install_cookie.value == initial_install_cookie.value:
-        raise SmokeFailure("installer session: identifier did not rotate before storing credentials")
+    previous_install_cookie = initial_install_cookie
+    if database == "mysql":
+        page = browser.request(
+            "install.php",
+            {
+                "next": "database",
+                "dbtype": "mysql",
+                "dbserver": "db",
+                "dbname": "phpbb",
+                "dbuser": "invalid-installer-user",
+                "dbpass": installer_secret,
+            },
+        )
+        require(page, "database connection failed", "installer database error")
+        reject(page, installer_secret, "installer credential disclosure")
+        failed_install_cookie = browser.cookie("phpBBinstall")
+        if failed_install_cookie is None or failed_install_cookie.value == initial_install_cookie.value:
+            raise SmokeFailure("installer session: identifier did not rotate before storing credentials")
+        previous_install_cookie = failed_install_cookie
 
-    page = browser.request(
-        "install.php",
-        {
-            "next": "database",
-            "dbserver": "db",
-            "dbname": "phpbb",
-            "dbuser": "phpbb",
-            "dbpass": "phpbb",
-        },
-    )
+    database_fields = {
+        "next": "database",
+        "dbtype": database,
+        "dbserver": "db",
+        "dbname": "phpbb",
+        "dbuser": "phpbb",
+        "dbpass": installer_secret if database == "sqlite" else "phpbb",
+    }
+    page = browser.request("install.php", database_fields)
     require(page, "Database Created Successfully", "database installation")
+    reject(page, installer_secret, "installer credential disclosure")
     reject(page, 'NAME="dbpass"', "installer server-side credential state")
     database_install_cookie = browser.cookie("phpBBinstall")
-    if database_install_cookie is None or database_install_cookie.value == failed_install_cookie.value:
+    if database_install_cookie is None or database_install_cookie.value == previous_install_cookie.value:
         raise SmokeFailure("installer session: replacement database credentials did not rotate state")
     report("fresh database schema and seed data installed")
 
@@ -411,6 +415,25 @@ def exercise(base_url: str) -> None:
     reject(page, f"Logged in as {USER_NAME}", "user logout")
     report("user logout")
 
+    case_user = Browser(base_url)
+    page = login(case_user, USER_NAME.lower(), USER_PASSWORD)
+    require(page, f"Logged in as {USER_NAME}", "case-insensitive account login")
+    case_user.request("logout.php", {"logout": "Logout"})
+    duplicate = Browser(base_url)
+    page = duplicate.request(
+        "bb_register.php",
+        {
+            "submit": "Submit",
+            "username": USER_NAME.lower(),
+            "password": USER_PASSWORD,
+            "password_rep": USER_PASSWORD,
+            "email": "duplicate@example.test",
+            "website": "http://",
+        },
+    )
+    require(page, "has been taken", "case-insensitive duplicate account")
+    report("case-insensitive account identity")
+
     admin.request("logout.php", {"logout": "Logout"})
     page = admin.request("admin/index.php")
     require(page, "Please enter your username and password", "administrator logout")
@@ -436,6 +459,7 @@ def exercise(base_url: str) -> None:
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
     parser.add_argument("--base-url", required=True)
+    parser.add_argument("--database", choices=("mysql", "sqlite"), default="mysql")
     parser.add_argument("command", choices=("install", "exercise"))
     return parser.parse_args()
 
@@ -444,7 +468,7 @@ def main() -> int:
     args = parse_args()
     try:
         if args.command == "install":
-            install(args.base_url)
+            install(args.base_url, args.database)
         else:
             exercise(args.base_url)
     except SmokeFailure as error:

@@ -5,12 +5,22 @@ repo_dir=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 project_name="masterbb-smoke-$$"
 smoke_port="${MASTERBB_SMOKE_PORT:-18080}"
 keep_stack="${KEEP_SMOKE_STACK:-0}"
+database="${MASTERBB_DATABASE:-mysql}"
+
+if [ "$database" != "mysql" ] && [ "$database" != "sqlite" ]; then
+    echo "MASTERBB_DATABASE must be mysql or sqlite" >&2
+    exit 2
+fi
 
 compose() {
-    PHPBB_HTTP_PORT="$smoke_port" docker compose \
-        --project-directory "$repo_dir" \
-        -p "$project_name" \
-        "$@"
+    if [ "$database" = "sqlite" ]; then
+        PHPBB_HTTP_PORT="$smoke_port" docker compose \
+            -f "$repo_dir/docker-compose.sqlite.yml" \
+            --project-directory "$repo_dir" -p "$project_name" "$@"
+    else
+        PHPBB_HTTP_PORT="$smoke_port" docker compose \
+            --project-directory "$repo_dir" -p "$project_name" "$@"
+    fi
 }
 
 cleanup() {
@@ -24,11 +34,11 @@ cleanup() {
 
 trap cleanup EXIT INT TERM
 
-echo "Starting isolated smoke stack $project_name on port $smoke_port"
+echo "Starting isolated $database smoke stack $project_name on port $smoke_port"
 compose up -d --build
 
 base_url="http://127.0.0.1:$smoke_port/phpBB"
-python3 "$repo_dir/tests/smoke.py" --base-url "$base_url" install
+python3 "$repo_dir/tests/smoke.py" --base-url "$base_url" --database "$database" install
 config_mode=$(compose exec -T phpbb stat -Lc '%a' /var/www/html/phpBB/config.php)
 if [ "$config_mode" != "400" ]; then
     echo "not ok - installer did not make config.php read-only (mode $config_mode)" >&2

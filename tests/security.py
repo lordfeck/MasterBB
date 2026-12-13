@@ -697,9 +697,12 @@ def characterize(base_url: str, idle_timeout_test_seconds: int) -> None:
     secure("baseline browser security headers are enforced centrally")
 
     internal_probe = Browser(base_url)
-    internal_probe.request("config.php")
-    if internal_probe.last_status != 403:
-        raise SmokeFailure("internal-file boundary: config.php was directly reachable")
+    for internal_path in ("config.php", "database.php", "install_schema.php"):
+        internal_probe.request(internal_path)
+        if internal_probe.last_status != 403:
+            raise SmokeFailure(
+                f"internal-file boundary: {internal_path} was directly reachable"
+            )
     secure("internal bootstrap and configuration files are denied by Apache")
 
     oversized = Browser(base_url)
