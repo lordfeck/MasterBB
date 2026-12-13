@@ -19,16 +19,16 @@
  *
  ***************************************************************************/
 // This is the only setting you should need to change in this file.
-// You should set this to the web path to your phpBB installation.
-// For example, if you have phpBB installed in:
-// http://www.mysite.com/phpBB
+// You should set this to the web path to your MasterBB installation.
+// For example, if you have MasterBB installed in:
+// http://www.mysite.com/MasterBB
 // Leave this setting EXACTLY how it is, you're done.
-// If you have phpBB installed in:
+// If you have MasterBB installed in:
 // http://www.mysite.com/forums
 // Change this to:
 // $url_phpbb = "/forums";
 // Once this is set you should not need to modify anything else in this file.
-$url_phpbb = "/phpBB";
+$url_phpbb = "/MasterBB";
 
 // -- Edit the following ONLY if you cannot login and $url_phpbb is set correctly --
 // You shouldn't have to change any of these 5.
@@ -42,7 +42,7 @@ $url_admin_index = $url_admin . '/index.' . $phpEx;
 // Most likely you can leave this be, however if you have problems
 // logging into the forum set this to your domain name, without
 // the http://
-// For example, if your forum is at http://www.mysite.com/phpBB then
+// For example, if your forum is at http://www.mysite.com/MasterBB then
 // set this value to
 // $cookiedomain = "www.mysite.com";
 $cookiedomain = "";

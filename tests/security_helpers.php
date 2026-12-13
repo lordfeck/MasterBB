@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../phpBB/functions.php';
+require_once __DIR__ . '/../MasterBB/functions.php';
 
 function test_assert($condition, $message) {
 	if (!$condition) {
@@ -24,7 +24,7 @@ $_SERVER['HTTP_X_FORWARDED_PROTO'] = 'https';
 $_SERVER['HTTP_X_FORWARDED_FOR'] = '198.51.100.20, 10.2.3.4';
 test_assert(forum_request_is_https(), 'trusted proxy HTTPS detection');
 test_assert(forum_client_ip() === '198.51.100.20', 'trusted proxy client IP traversal');
-$secure_cookie = forum_cookie_options(0, '/phpBB', '', forum_request_is_https());
+$secure_cookie = forum_cookie_options(0, '/MasterBB', '', forum_request_is_https());
 test_assert($secure_cookie['secure'] && $secure_cookie['httponly'] && $secure_cookie['samesite'] === 'Lax', 'trusted HTTPS cookie options');
 
 $_SERVER['REMOTE_ADDR'] = '192.0.2.10';
@@ -40,9 +40,9 @@ $_SERVER['HTTPS'] = 'on';
 test_assert(!forum_request_is_https(), 'forced HTTP mode');
 
 putenv('MASTERBB_PUBLIC_URL=javascript://unsafe.example');
-$url_phpbb = '/phpBB';
+$url_phpbb = '/MasterBB';
 $_SERVER['SERVER_NAME'] = 'forum.example.test';
-test_assert(forum_public_url('sendpassword.php') === 'http://forum.example.test/phpBB/sendpassword.php', 'unsafe public URL scheme rejection');
+test_assert(forum_public_url('sendpassword.php') === 'http://forum.example.test/MasterBB/sendpassword.php', 'unsafe public URL scheme rejection');
 
 $member = array('user_id' => 7, 'user_level' => 1);
 $administrator = array('user_id' => 1, 'user_level' => 4);

@@ -21,6 +21,20 @@
 // Set the error reporting to a sane value:
 error_reporting  (E_ERROR | E_WARNING | E_PARSE); // This will NOT report uninitialized variables
 
+// A persisted Docker configuration can still contain the original default.
+// Rebase its derived URLs without rewriting the locked file or custom paths.
+if ($url_phpbb === '/phpBB' && str_starts_with($PHP_SELF, '/MasterBB/')) {
+	foreach (['url_phpbb', 'url_admin', 'url_images', 'url_smiles', 'url_phpbb_index',
+		'url_admin_index', 'cookiepath', 'reply_wquote_image', 'folder_image',
+		'hot_folder_image', 'newposts_image', 'hot_newposts_image', 'posticon',
+		'edit_image', 'profile_image', 'email_image', 'locked_image', 'locktopic_image',
+		'deltopic_image', 'movetopic_image', 'unlocktopic_image', 'ip_image',
+		'www_image', 'icq_add_image', 'images_aim', 'images_yim', 'images_msnm'] as $setting) {
+		$$setting = preg_replace('~^/phpBB(?=/|$)~', '/MasterBB', $$setting);
+	}
+	unset($setting);
+}
+
 if (strpos(' ' . $PHP_SELF, $url_admin))
 {
 	include("../fix.$phpEx");

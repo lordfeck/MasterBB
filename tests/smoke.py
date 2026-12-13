@@ -66,7 +66,7 @@ class Browser:
             raise SmokeFailure(f"Request failed for {url}: {error}") from error
         return payload.decode("latin-1", errors="replace")
 
-    def set_cookie(self, name: str, value: str, path: str = "/phpBB") -> None:
+    def set_cookie(self, name: str, value: str, path: str = "/MasterBB") -> None:
         host = urllib.parse.urlparse(self.base_url).hostname or "localhost"
         self.cookies.set_cookie(
             http.cookiejar.Cookie(

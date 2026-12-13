@@ -1,4 +1,8 @@
-# phpBB 1.4.4 modernisation audit
+# MasterBB modernisation audit
+
+MasterBB 1.5 retains the original phpBB 1.4.4 attribution. The presentation
+pass corrected English copy, password reset instructions and table markup,
+replaced the bundled banners, and moved the default web path to `/MasterBB`.
 
 ## Executive summary
 

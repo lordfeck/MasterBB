@@ -4,8 +4,8 @@
 $phpEx = 'php';
 $REMOTE_ADDR = '127.0.0.1';
 $_SERVER['REMOTE_ADDR'] = $REMOTE_ADDR;
-require_once '/var/www/html/phpBB/functions.php';
-require '/var/www/html/phpBB/config.php';
+require_once '/var/www/html/MasterBB/functions.php';
+require '/var/www/html/MasterBB/config.php';
 
 $dbtype = isset($dbtype) ? strtolower((string) $dbtype) : 'mysql';
 if ($dbtype === 'sqlite') {

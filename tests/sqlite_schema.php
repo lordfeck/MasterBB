@@ -1,7 +1,7 @@
 <?php
 /** Isolated validation of the clean-install SQLite schema and identity collation. */
 
-require '/var/www/html/phpBB/install_schema.php';
+require '/var/www/html/MasterBB/install_schema.php';
 
 try {
 	$db = new PDO('sqlite::memory:', null, null, array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION));

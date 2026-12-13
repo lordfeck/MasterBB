@@ -18,7 +18,12 @@ been removed.
 docker compose up --build
 ```
 
-Then open <http://localhost:8080/phpBB/install.php>.
+Then open <http://localhost:8080/MasterBB/install.php>.
+
+The Docker image redirects old `/phpBB` links to `/MasterBB`. Rebuild the
+image with the existing volumes and update any explicit `MASTERBB_PUBLIC_URL`
+and reverse proxy paths. Sign in again under the new cookie path. Existing
+locked configuration files can stay in place.
 
 For the single-container SQLite deployment, use:
 
@@ -154,7 +159,7 @@ locking regression check, not a capacity benchmark.
 ## HTTPS, proxies, sessions, and mail
 
 For an HTTPS deployment, set `MASTERBB_PUBLIC_URL` to the externally visible
-forum base URL, for example `https://forums.example.test/phpBB`. This is used
+forum base URL, for example `https://forums.example.test/MasterBB`. This is used
 to construct password-reset links. Configure a working PHP `mail()` transport
 in the production image; `MASTERBB_TEST_MAIL_LOG` is only a test-suite mail
 sink and must not be set in production.

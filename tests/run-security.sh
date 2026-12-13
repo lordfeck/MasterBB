@@ -46,9 +46,9 @@ trap cleanup EXIT INT TERM
 echo "Starting isolated $database security stack $project_name on port $security_port"
 compose up -d --build
 
-base_url="http://127.0.0.1:$security_port/phpBB"
+base_url="http://127.0.0.1:$security_port/MasterBB"
 python3 "$repo_dir/tests/smoke.py" --base-url "$base_url" --database "$database" install
-config_mode=$(compose exec -T phpbb stat -Lc '%a' /var/www/html/phpBB/config.php)
+config_mode=$(compose exec -T phpbb stat -Lc '%a' /var/www/html/MasterBB/config.php)
 if [ "$config_mode" != "400" ]; then
     echo "not ok - installer did not make config.php read-only (mode $config_mode)" >&2
     exit 1

@@ -3,14 +3,14 @@ FROM php:8.4-apache
 # PDO SQLite is part of the PHP 8.4 base image; MariaDB support is added here.
 RUN docker-php-ext-install pdo_mysql
 
-COPY phpBB /var/www/html/phpBB
+COPY MasterBB /var/www/html/MasterBB
 
 # Keep generated configuration outside the application tree so a dedicated
 # volume can preserve it across image replacement. The installer owns this one
 # file during bootstrap and makes it read-only after writing the install lock.
 RUN mkdir -p /var/lib/masterbb/data \
-    && mv /var/www/html/phpBB/config.php /var/lib/masterbb/config.php \
-    && ln -s /var/lib/masterbb/config.php /var/www/html/phpBB/config.php \
+    && mv /var/www/html/MasterBB/config.php /var/lib/masterbb/config.php \
+    && ln -s /var/lib/masterbb/config.php /var/www/html/MasterBB/config.php \
     && chown -R www-data:www-data /var/lib/masterbb \
     && chmod 700 /var/lib/masterbb/data \
     && chmod 600 /var/lib/masterbb/config.php \
@@ -29,7 +29,8 @@ RUN mkdir -p /var/lib/masterbb/data \
 RUN printf '%s\n' \
        'ServerTokens Prod' \
        'ServerSignature Off' \
-       '<Directory /var/www/html/phpBB>' \
+       'Redirect 308 /phpBB /MasterBB' \
+       '<Directory /var/www/html/MasterBB>' \
        '    Options -Indexes' \
        '    LimitRequestBody 262144' \
        '    <FilesMatch "^(config|database|auth|functions|install_schema)\.php$|^extention\.inc$">' \
