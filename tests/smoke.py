@@ -424,7 +424,7 @@ def exercise(base_url: str) -> None:
     require(page, "Redmond95", "Redmond95 theme availability")
     require(page, "Hot Dog Stand", "Hot Dog Stand theme availability")
     page = user.request("bb_memberlist.php?sortby=user&start=0")
-    require(page, "Memberslist", "member-list request boundary")
+    require(page, "Member List", "member-list request boundary")
     page = user.request("faq.php?mode=bbcode")
     require(page, "BBCode", "FAQ request boundary")
     report("profile, preferences, member-list, and FAQ pages")

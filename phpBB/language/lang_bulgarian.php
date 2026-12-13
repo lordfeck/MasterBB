@@ -101,7 +101,7 @@ $l_indextitle	= "Заглавна страница на форума";
 // Members and profile
 $l_profile	= "Лични данни";
 $l_register	= "Регистрирай се";
-$l_onlyreq 	= "Only requried if being changed";
+$l_onlyreq 	= "Only required if being changed";
 $l_location 	= "От";
 $l_viewpostuser	= "Преглеждане на съобщенията от този потребител";
 $l_perday       = "$l_messages за ден";

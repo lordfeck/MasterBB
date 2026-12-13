@@ -33,7 +33,7 @@ $pagetype = "viewtopic";
 
 $sql = "SELECT f.forum_id, f.forum_type, f.forum_name FROM forums f, topics t WHERE f.forum_id = ? AND t.topic_id = ? AND t.forum_id = f.forum_id";
 if(!$result = db_query_params($sql, array($forum, $topic), $db))
-	error_die("<font size=+1>An Error Occured</font><hr>Could not connect to the forums database.");
+	error_die("<font size=+1>An Error Occurred</font><hr>Could not connect to the forums database.");
 if(!$myrow = db_fetch_array($result))
 	error_die("Error - The forum/topic you selected does not exist. Please go back and try again.");
 $forum_name = own_stripslashes($myrow[forum_name]);
@@ -133,7 +133,7 @@ if($total > $posts_per_page) {
 }
 
 if(!$result = db_query_params($sql, array($topic), $db))
-  error_die("<font size=+1>An Error Occured</font><hr>Could not connect to the forums database.");
+  error_die("<font size=+1>An Error Occurred</font><hr>Could not connect to the forums database.");
 $myrow = db_fetch_array($result);
 $topic_subject = own_stripslashes($myrow[topic_title]);
 $lock_state = $myrow[topic_status];
@@ -183,7 +183,7 @@ $sql = "SELECT p.*, pt.post_text FROM posts p, posts_text pt
    AND p.post_id = pt.post_id
    ORDER BY post_id LIMIT ?, ?";
 if(!$result = db_query_params($sql, array($topic, $start, (int) $posts_per_page), $db))
-  error_die("<font size=+1>An Error Occured</font><hr>Could not connect to the posts database.");
+  error_die("<font size=+1>An Error Occurred</font><hr>Could not connect to the posts database.");
 $myrow = db_fetch_array($result);
 $row_color = $color2;
 $count = 0;

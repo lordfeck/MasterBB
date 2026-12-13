@@ -241,9 +241,9 @@ if($next) {
 	     echo "<font color=\"#00FF00\">Database Selected!</font><BR>";
 	 }
 	 flush();
-	 echo "Creating phpBB tables an inserting default data...<BR>";
+	 echo "Creating phpBB tables and inserting default data...<BR>";
 	 flush();
-	 $tables = array ("cat" => "CREATE TABLE catagories (
+	 $tables = array ("categories" => "CREATE TABLE catagories (
 							     cat_id int(10) NOT NULL auto_increment,
 							     cat_title varchar(100),
 							     cat_order varchar(10),
@@ -433,7 +433,7 @@ if($next) {
 								forum int(10),
 								PRIMARY KEY (id)
 								)",
-			  "acess" => "CREATE TABLE access (   
+			  "access" => "CREATE TABLE access (   
 							   access_id int(10) NOT NULL auto_increment,
 							   access_title varchar(20),
 							   PRIMARY KEY (access_id)
@@ -502,7 +502,7 @@ if($next) {
 				"INSERT INTO smiles VALUES (9,':sad:','icon_frown.gif','Sad')", 
 				"INSERT INTO smiles VALUES (10,':o','icon_eek.gif','Surprised')", 
 				"INSERT INTO smiles VALUES (11,':-o','icon_eek.gif','Surprised')",
-				"INSERT INTO smiles VALUES (12,':eek:','icon_eek.gif','Suprised')", 
+				"INSERT INTO smiles VALUES (12,':eek:','icon_eek.gif','Surprised')",
 				"INSERT INTO smiles VALUES (13,':-?','icon_confused.gif','Confused')",
 				"INSERT INTO smiles VALUES (14,':???:','icon_confused.gif','Confused')",
 				"INSERT INTO smiles VALUES (15,'8)','icon_cool.gif','Cool')",
@@ -515,7 +515,7 @@ if($next) {
 				"INSERT INTO smiles VALUES (22,':P','icon_razz.gif','Razz')",
 				"INSERT INTO smiles VALUES (23,':-P','icon_razz.gif','Razz')",
 				"INSERT INTO smiles VALUES (24,':razz:','icon_razz.gif','Razz')",
-				"INSERT INTO smiles VALUES (25,':oops:','icon_redface.gif','Embaressed')",
+				"INSERT INTO smiles VALUES (25,':oops:','icon_redface.gif','Embarrassed')",
 				"INSERT INTO smiles VALUES (26,':cry:','icon_cry.gif','Crying (very sad)')",
 				"INSERT INTO smiles VALUES (27,':evil:','icon_evil.gif','Evil or Very Mad')",
 				"INSERT INTO smiles VALUES (28,':roll:','icon_rolleyes.gif','Rolling Eyes')",
@@ -525,7 +525,8 @@ if($next) {
 	 
 	 echo "<TABLE BORDER=\"0\">\n";
 	 foreach($tables as $name => $table) {
-	    echo "<TR><TD>Creating table $name</TD> ";
+	    $label = $name === 'catagories' ? 'categories' : $name;
+	    echo "<TR><TD>Creating table $label</TD> ";
 	    if(!$r = db_query($table, $db))
 	      die("<TD><font color=\"#FF0000\">ERROR! Could not create table. Reason: <b>". db_error()."</b></TD></TR></TABLE>");
 	    echo "<TD><font color=\"#00FF00\">[OK]</FONT></TD></TR>";
@@ -604,15 +605,15 @@ if($next) {
 	   <TD  BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" NAME="aim" SIZE="15" MAXLENGTH="18"></TD>
 	   </TR>
 	   <TR ALIGN="LEFT">
-	   <TD  BGCOLOR="<?php echo $color1?>"  width=25%><b>Yahoo Messanger: <b></TD>
+	   <TD  BGCOLOR="<?php echo $color1?>"  width=25%><b>Yahoo Messenger: <b></TD>
 	   <TD  BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" NAME="yim" SIZE="25" MAXLENGTH="25"></TD>
 	   </TR>
 	   <TR ALIGN="LEFT">
-	   <TD  BGCOLOR="<?php echo $color1?>"  width=25%><b>MSN Messanger: <b></TD>
+	   <TD  BGCOLOR="<?php echo $color1?>"  width=25%><b>MSN Messenger: <b></TD>
 	   <TD  BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" NAME="msnm" SIZE="25" MAXLENGTH="25"></TD>
 	   </TR>
 	   <TR ALIGN="LEFT">
-	   <TD  BGCOLOR="<?php echo $color1?>"  width=25%><b>Web Site Address: <b></TD>
+	   <TD  BGCOLOR="<?php echo $color1?>"  width=25%><b>Website Address: <b></TD>
 	   <TD  BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" NAME="website" SIZE="25" MAXLENGTH="40" VALUE="http://"></TD>
 	   </TR>
 	   <TR ALIGN="LEFT">
@@ -624,7 +625,7 @@ if($next) {
 	   <TD  BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" NAME="occ" SIZE="25" MAXLENGTH="40"></TD>
 	   </TR>
 	   <TR ALIGN="LEFT">
-	   <TD  BGCOLOR="<?php echo $color1?>"  width=25%><b>Intrests: <b></TD>
+	   <TD  BGCOLOR="<?php echo $color1?>"  width=25%><b>Interests: <b></TD>
 	   <TD  BGCOLOR="<?php echo $color2?>"><INPUT TYPE="TEXT" NAME="intrest" SIZE="25" MAXLENGTH="40"></TD>
 	   </TR>
 	   <TR ALIGN="LEFT">
@@ -721,7 +722,7 @@ if($next) {
 	</TR>         
 	<TR BGCOLOR="<?php echo $color2?>" ALIGN="LEFT">
 	<TD>Email Signature:<br><font size="-1"><i>(This is the email signature that will appear at the end of all emails sent by the forums)</i>
-	<TD><TEXTAREA NAME="email_sig" ROWS="5" COLS="15">Yours Truely,
+	<TD><TEXTAREA NAME="email_sig" ROWS="5" COLS="15">Yours Truly,
 	
 The Site Admin</TEXTAREA></TD>                                                    
 	</TR>  
@@ -829,7 +830,7 @@ The Site Admin</TEXTAREA></TD>
                                <TD COLSPAN="2"><b>phpBB Installer</b></TD>
                                </TR>
                                <TR BGCOLOR="#2E4460" ALIGN="LEFT">
-                               <TD COLSPAN="2">Congratulations! You have now successfully installed phpBB.<P>Please make sure you have have also edited your config.php file correctly, and that
+                               <TD COLSPAN="2">Congratulations! You have now successfully installed phpBB.<P>Please make sure you have also edited your config.php file correctly, and that
 you have read the INSTALL file that came with this software package.<P>You may now proceed to the <a href="admin/">Administration Area</a> and configure your forums and other settings.<P>Thank you for choosing phpBB<BR> - The phpBB
 Team.<BR> - <a href="http://www.phpbb.com/" target="_blank">http://www.phpBB.com/</a></TD>
 </TR>
@@ -841,8 +842,8 @@ Team.<BR> - <a href="http://www.phpbb.com/" target="_blank">http://www.phpBB.com
 else {  // First screen
 	if(!@fopen("config.$phpEx", "a")) {
 		echo "<h2>Notice!</h2><br>";
-		echo "The file config.$phpEx is not writeable by the web server. In order for the install to proceed this needs to be changed<br>\n";
-		echo "You can do this on a Unix based system by issueing the following command:<br>\n";
+		echo "The file config.$phpEx is not writable by the web server. In order for the install to proceed this needs to be changed<br>\n";
+		echo "You can do this on a Unix-based system by issuing the following command:<br>\n";
 		echo "<pre>chmod a+w config.$phpEx</pre>\n";
 		echo "If you do not have command line access to your webserver your FTP client should be able to change file permissions.<br>\n";
 		echo "Once you have changed the permissions on this file simply refresh this page and the install will proceed normally.<br>\n";

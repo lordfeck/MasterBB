@@ -178,7 +178,7 @@ else if(forum_user_is_admin($userdata, $user_logged_in)) {
 	   </TR>
 	   <TR BGCOLOR="<?php echo $color1?>" ALIGN="LEFT">
 	         <TD ALIGN="CENTER" COLSPAN="2"><FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize2?>" COLOR="<?php echo $textcolor?>">
-	         <B>NOTE:</B> Image locations are relitive to your phpBB images dir. Therefor, if your header image is in phpBB/images/mytheme/header.jpg you would simply enter mytheme/header.jpg.<BR> Please be sure to remeber to upload your images after you have created this theme if you have not already done so.
+	         <B>NOTE:</B> Enter paths relative to the images directory. For example, enter mytheme/header.jpg for images/mytheme/header.jpg.<BR>Remember to upload your images after creating the theme.
 	         </TD>
 	   </TR>
 	   <TR ALIGN="LEFT">
@@ -377,7 +377,7 @@ else if(forum_user_is_admin($userdata, $user_logged_in)) {
 	   </TR>
 	   <TR BGCOLOR="<?php echo $color1?>" ALIGN="LEFT">
 	   <TD ALIGN="CENTER" COLSPAN="2"><FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize2?>" COLOR="<?php echo $textcolor?>">
-	   <B>NOTE:</B> Image locations are relitive to your phpBB images dir. Therefor, if your header image is in phpBB/images/mytheme/header.jpg you would simply enter mytheme/header.jpg.<BR> Please be sure to remeber to upload your images after you have created this theme if you have not already done so.
+	   <B>NOTE:</B> Enter paths relative to the images directory. For example, enter mytheme/header.jpg for images/mytheme/header.jpg.<BR>Remember to upload your images after creating the theme.
 	   </TD>
 	   </TR>
 	   <TR ALIGN="LEFT">
@@ -565,7 +565,7 @@ else {
           <TABLE BORDER="0" CELLPADDING="1" CELLSPACING="1" WIDTH="100%">
           <TR BGCOLOR="<?php echo $color1?>" ALIGN="center" VALIGN="TOP">
           <TD><FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize2?>" COLOR="<?php echo $textcolor?>">
-          <B>You do not have acess to this area!</b><BR>
+          <B>You do not have access to this area!</b><BR>
           Go <a href="<?php echo $url_phpbb_index?>">Back</a>
           </TD></TR></TABLE></TD></TR></TABLE>
      <?php

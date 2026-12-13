@@ -34,7 +34,7 @@ if($forum == -1)
 
 $sql = "SELECT f.forum_id, f.forum_type, f.forum_name FROM forums f WHERE forum_id = ?";
 if(!$result = db_query_params($sql, array($forum), $db))
-	error_die("<font size=+1>An Error Occured</font><hr>Could not connect to the forums database.");
+	error_die("<font size=+1>An Error Occurred</font><hr>Could not connect to the forums database.");
 if(!$myrow = db_fetch_array($result))
 	error_die("Error - The forum you selected does not exist. Please go back and try again.");
 $forum_name = own_stripslashes($myrow[forum_name]);
@@ -142,7 +142,7 @@ $sql = "SELECT t.*, u.username, u2.username as last_poster, p.post_time FROM top
         ORDER BY topic_time DESC LIMIT ?, ?";
         
 if(!$result = db_query_params($sql, array($forum, $start, (int) $topics_per_page), $db))
-	error_die("</table></table><font size=+1>An Error Occured</font><hr>phpBB could not query the topics database.");
+	error_die("</table></table><font size=+1>An Error Occurred</font><hr>phpBB could not query the topics database.");
 $topics_start = $start;
    
 if($myrow = db_fetch_array($result)) {

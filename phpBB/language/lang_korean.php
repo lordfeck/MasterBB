@@ -134,7 +134,7 @@ $l_itemsreq	= "* 표시가 있는 부분은 필수입력부분 입니다.";
 // Viewforum
 $l_viewforum	= "View Forum";
 $l_notopics	= "이 주제에는 글이 없습니다. 새로 글을 남길수 있습니다.";
-$l_hotthres	= "More then $hot_threshold $l_posts";
+$l_hotthres	= "More than $hot_threshold $l_posts";
 $l_islocked	= "$l_topic is Locked (No new $l_posts may be made in it)";
 $l_moderatedby	= "관리자";
 
@@ -341,7 +341,7 @@ $l_smileemotion	= "Emotion";
 $l_smilepict	= "Picture";
 
 // Sendpasswd
-$l_wrongactiv	= "The activation key you provided is not correct. Please check email $l_message you recived and make sure you have copied the activation key exactly.";
+$l_wrongactiv	= "The activation key you provided is not correct. Please check email $l_message you received and make sure you have copied the activation key exactly.";
 $l_passchange	= "당신의 암호가 성공적으로 변경되었습니다.  <a href=\"bb_profile.$phpEx?mode=edit\">개인정보 수정</a>으로 가셔서 당신의 암호를 변경하여 주세요.";
 $l_wrongmail	= "입력하신 메일 주소는 가입하실때 입력하신 메일 주소와 틀립니다.";
 
@@ -353,7 +353,7 @@ $checkinfo[username] 님(혹은 다른 누군가가) [포럼이름(forum name)] 의 암호 변경�
 그러면 암호는 종전과 동일하게 유지됩니다.
 
 You are receiving this email because you (or someone pretending to be you)
-has requested a passwordchange on $sitename forums. If you believe you have
+has requested a password change on $sitename forums. If you believe you have
 received this message in error simply delete it and your password will remain
 the same.
 

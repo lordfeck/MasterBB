@@ -449,7 +449,7 @@ if($myrow[forum_access] == 3)
    		$sql = "SELECT cat_id, cat_title FROM catagories ORDER BY cat_order";
    		if(!$result = db_query($sql, $db))
    		{
-   			die("Could not get catagory list!");
+   			die("Could not get category list!");
    		}
 ?>
 <FORM ACTION="<?php echo $PHP_SELF?>" METHOD="POST">
@@ -647,7 +647,7 @@ if($myrow[forum_access] == 3)
 	</SELECT></TD>
 </TR>
 <TR BGCOLOR="<?php echo $color2?>" ALIGN="LEFT">
-	<TD><FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize2?>" COLOR="<?php echo $textcolor?>">Catagory:</FONT></TD>
+	<TD><FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize2?>" COLOR="<?php echo $textcolor?>">Category:</FONT></TD>
 	<TD><SELECT NAME="cat">
 <?php
 			$sql = "SELECT * FROM catagories";
@@ -781,7 +781,7 @@ else {
           <TABLE BORDER="0" CELLPADDING="1" CELLSPACING="1" WIDTH="100%">
           <TR BGCOLOR="<?php echo $color1?>" ALIGN="center" VALIGN="TOP">
           <TD><FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize2?>" COLOR="<?php echo $textcolor?>">
-          <B>You do not have acess to this area!</b><BR>
+          <B>You do not have access to this area!</b><BR>
           Go <a href="<?php echo $url_phpbb_index?>">Back</a>
           </TD></TR></TABLE></TD></TR></TABLE>
      <?php

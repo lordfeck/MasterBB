@@ -16,7 +16,7 @@ RESET_MESSAGE = "If the supplied details match an account, a password reset link
 def request_new(base_url: str) -> None:
     page = Browser(base_url).request(
         "sendpassword.php",
-        {"submit": "Send Password", "user": USER_NAME, "email": "user@example.test"},
+        {"submit": "Send Reset Link", "user": USER_NAME, "email": "user@example.test"},
     )
     require(page, RESET_MESSAGE, "replacement reset request")
     print("ok - replacement password-reset token requested", flush=True)

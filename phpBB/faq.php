@@ -55,7 +55,7 @@ include('page_header.'.$phpEx);
           <a href="#search">Can I search?</a><br>
           <a href="#signature">Can I add a signature to the end of my posts?</a><br>
           <a href="#announce">What are announcements?</a><br>
-          <a href="#pw">Is there a username/password retrieval system?</a><br>
+          <a href="#pw">How do I reset my password?</a><br>
           <a href="#notify">Can I be notified by email if someone responds to my topic?</a><br>
           <a href="#searchprivate">Can I search private forums?</a><br>
           <a href="#ranks">What are the ranks in the <?php echo html_escape($sitename)?> Forums?</a><br>
@@ -76,7 +76,7 @@ include('page_header.'.$phpEx);
         a username and password when prompted.
         Registration is free, and you are not
         required to post your real name. You are required to post
-        your actual email address, however it will only be used to email you a new password if you have forgotten yours. You also have the option to hide
+        your actual email address so you can receive a password reset link. You also have the option to hide
         you email address from everyone except the administrator, it option is selected by default but you can allow others to see your email address
         by selecting the 'Allow other users to view my email address' checkbox on the registration form. You can register by clicking
 	<a href="<?php echo $url_phpbb?>/bb_register.<?php echo $phpEx?>?mode=agreement">here</a></font>
@@ -394,7 +394,7 @@ BBCode is not case-sensitive (thus, you may use either <FONT COLOR="#FF0000">[UR
 	<font size="<?php echo $FontSize2?>" face="<?php echo $FontFace?>" color="<?php echo $textcolor?>">
 	As a registered
         bulletin board user, you may store your username in memory for up to one year at a time.
-	By doing this we create a way to keep track of who you are when you visit the forum, therefor you can customize the look of the forum
+	By doing this we create a way to keep track of who you are when you visit the forum, therefore you can customize the look of the forum
 	by selecting from the themes that the administration has provided. Also, if the administrator allows it you may have the option of
 	creating new themes for the fourms. In creating a new theme you will be able to set the colors, fonts and font sizes on the board, however
 	at this time only the administrator may change the images for each theme. When a user creates a theme the images from the board's default theme
@@ -474,7 +474,7 @@ BBCode is not case-sensitive (thus, you may use either <FONT COLOR="#FF0000">[UR
 	For security reasons, you may not attach files to any posts. You may
         cut and paste text into your post, however, or use BB Code
         (if enabled) to provide hyperlinks to
-        outside documents. File attachements will be included in a future version of phpBB.</font>
+        outside documents. File attachments will be included in a future version of phpBB.</font>
 	</td>
     </tr>
     <tr bgcolor="<?php echo $color1?>">
@@ -518,9 +518,7 @@ BBCode is not case-sensitive (thus, you may use either <FONT COLOR="#FF0000">[UR
     <tr bgcolor="<?php echo $color2?>">
         <td>
 	<font size="<?php echo $FontSize2?>" face="<?php echo $FontFace?>" color="<?php echo $textcolor?>">
- 	In the even that you lose your password you can click on the &quot;Forgotten your password?&quot; link provided in the
-	message posting screens next to the password field. This link will take you to a page where you can fill in your username and email address.
-	The system will then email a new, randomly generated, password to the email address listed in your profile, assuming you supplied the correct email address.</FONT>
+	Click &quot;I forgot my password!&quot; and enter your username and email address. If they match an account, you will receive a one-time link to choose a new password.</FONT>
 	</td>
     </tr>
     <tr bgcolor="<?php echo $color1?>">
@@ -607,7 +605,7 @@ BBCode is not case-sensitive (thus, you may use either <FONT COLOR="#FF0000">[UR
 	</TABLE></TABLE></font>
 	<br>
 	<font size="<?php echo $FontSize2?>" face="<?php echo $FontFace?>" color="<?php echo $textcolor?>">
-	The adminstrator also has the option of assigning special ranks to any user they choose. The above table does not list these special ranks.
+	The administrator also has the option of assigning special ranks to any user they choose. The above table does not list these special ranks.
 	</font>
         </td>
     </tr>

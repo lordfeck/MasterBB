@@ -423,7 +423,7 @@ switch($mode) {
 		   if($type == "hard") {
 		      $deluserdata = get_userdata_from_id($user_id, $db);
 		      if($deluserdata[user_posts] > 0) {
-			 echo "Error. This use has posted messages on the forums, therefor he/she cannot be hard deleted. Please go back and 'soft delete' this user if you want to remove them.";
+			 echo "Error. This user has posted messages on the forums, therefore he/she cannot be hard deleted. Please go back and 'soft delete' this user if you want to remove them.";
 			 include('../page_tail.'.$phpEx);
 			 exit();
 		      }
@@ -786,7 +786,7 @@ else {
           <TABLE BORDER="0" CELLPADDING="1" CELLSPACING="1" WIDTH="100%">
           <TR BGCOLOR="<?php echo $color1?>" ALIGN="center" VALIGN="TOP">
           <TD><FONT FACE="<?php echo $FontFace?>" SIZE="<?php echo $FontSize2?>" COLOR="<?php echo $textcolor?>">
-          <B>You do not have acess to this area!</b><BR>
+          <B>You do not have access to this area!</b><BR>
           Go <a href="<?php echo $url_phpbb_index?>">Back</a>
           </TD></TR></TABLE></TD></TR></TABLE>
      <?php

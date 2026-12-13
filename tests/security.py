@@ -137,7 +137,7 @@ def characterize(base_url: str, idle_timeout_test_seconds: int) -> None:
     secure("untrusted X-Forwarded-Proto values cannot force proxy scheme detection")
 
     page = attacker.request("admin/admin_board.php?mode=setoptions")
-    require(page, "do not have acess to this area", "member administration boundary")
+    require(page, "do not have access to this area", "member administration boundary")
     secure("a regular user cannot enter the administration pages")
 
     page = attacker.request(
@@ -766,11 +766,11 @@ def characterize(base_url: str, idle_timeout_test_seconds: int) -> None:
 
     reset_unknown = anonymous.request(
         "sendpassword.php",
-        {"submit": "Send Password", "user": "Definitely Missing", "email": "missing@example.test"},
+        {"submit": "Send Reset Link", "user": "Definitely Missing", "email": "missing@example.test"},
     )
     reset_known = anonymous.request(
         "sendpassword.php",
-        {"submit": "Send Password", "user": USER_NAME, "email": "user@example.test"},
+        {"submit": "Send Reset Link", "user": USER_NAME, "email": "user@example.test"},
     )
     reset_message = "If the supplied details match an account, a password reset link has been sent."
     require(reset_unknown, reset_message, "unknown-account reset response")

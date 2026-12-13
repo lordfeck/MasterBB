@@ -96,7 +96,7 @@ if($submit || $user_logged_in) {
       // 
       
       if(!$result = db_query_params($sql, array((int) $fviewemail, (int) $fthemes, (int) $fsig, (int) $fsmile, (int) $fdishtml, (int) $fdisbbcode, $flang, (int) $userdata['user_level'], (int) $userdata['user_rank'], (int) $userdata[user_id]), $db)) {
-	 error_die("An Error Occured<hr>Could not update the database. Please go back and try again.");
+	 error_die("An Error Occurred<hr>Could not update the database. Please go back and try again.");
       }
       echo "<br><TABLE BORDER=\"0\" CELLPADDING=\"1\" CELLSPACING=\"0\" ALIGN=\"CENTER\" VALIGN=\"TOP\" WIDTH=\"$tablewidth\">";
       echo "<TR><TD  BGCOLOR=\"$table_bgcolor\"><TABLE BORDER=\"0\" CALLPADDING=\"1\" CELLSPACING=\"1\" WIDTH=\"100%\">";

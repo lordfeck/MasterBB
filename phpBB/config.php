@@ -30,7 +30,7 @@
 // Once this is set you should not need to modify anything else in this file.
 $url_phpbb = "/phpBB";
 
-// -- Edit the following ONLY if you cannot login and $url_phpbb is set correclty --
+// -- Edit the following ONLY if you cannot login and $url_phpbb is set correctly --
 // You shouldn't have to change any of these 5.
 $url_admin = "$url_phpbb/admin";
 $url_images = "$url_phpbb/images";
@@ -58,7 +58,7 @@ $REMOTE_ADDR = forum_client_ip($REMOTE_ADDR);
 // This is the cookie name for the sessions cookie, you shouldn't have to change it
 $sesscookiename = "phpBBsession";
 // This is the number of seconds that a session lasts for, 3600 == 1 hour.
-// The session will exprire if the user dosan't view a page on the forum within
+// The session will expire if the user doesn't view a page on the forum within
 // this amount of time.
 $sesscookietime = forum_env_int('MASTERBB_SESSION_IDLE_SECONDS', 3600, 1);
 // Sessions also expire even while active, limiting the life of a stolen token.

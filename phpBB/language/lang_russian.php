@@ -101,7 +101,7 @@ $l_indextitle	= "Заглавная страница форума";
 // Members and profile
 $l_profile	= "Личные данные";
 $l_register	= "Регистрировать";
-$l_onlyreq 	= "Only requried if being changed";
+$l_onlyreq 	= "Only required if being changed";
 $l_location 	= "От";
 $l_viewpostuser	= "Просмотреть все сообщения этого пользователя";
 $l_perday       = "$l_messages в день";

@@ -32,7 +32,7 @@ if(forum_user_is_admin($userdata, $user_logged_in)) {
    * This is a notice to anyone who is using phpBB and altering this file.
    * PLEASE do not remove the following copyright notice. All we ask in return
    * for the use of this software is that you leave the copyright notice on here.
-   * Credit where credit is due, alot of people have put alot of hard work
+   * Credit where credit is due, a lot of people have put a lot of hard work
    * into this. :)
    * Thank you.
    * - The phpBB Group

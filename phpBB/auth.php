@@ -46,7 +46,7 @@ if(strstr($PHP_SELF, "admin"))
 if(@fopen($config_file_name, "a"))
 {
 	?>
-	The config file is writeable by the webserver. This is a major security risk
+	The config file is writable by the webserver. This is a major security risk
 	because anyone can change your server settings now by using the install script.<br><br>
 
 	phpBB will not be able to run until this is fixed. On unix systems this can be done
@@ -70,9 +70,9 @@ if ($dbtype === 'sqlite') {
 	$db = @db_connect("$dbhost", "$dbuser", "$dbpasswd", 'mysql');
 }
 if(!$db)
-	die('<font size=+1>An Error Occured</font><hr>phpBB was unable to connect to the database. Please verify the installed database configuration.');
+	die('<font size=+1>An Error Occurred</font><hr>phpBB was unable to connect to the database. Please verify the installed database configuration.');
 if($dbtype === 'mysql' && !@db_select_db("$dbname",$db))
-	die('<font size=+1>An Error Occured</font><hr>phpBB was unable to select its database. Please make sure you ran the installation script.');
+	die('<font size=+1>An Error Occurred</font><hr>phpBB was unable to select its database. Please make sure you ran the installation script.');
 
 if(is_banned($REMOTE_ADDR, "ip", $db))
   die($l_banned);
@@ -171,7 +171,7 @@ if(isset($HTTP_COOKIE_VARS[$sesscookiename])) {
 	      $reply_locked_image = $theme["replylocked_image"];
 
 	   }
-	   // Use the language the user has choosen
+	   // Use the language the user has chosen
 	   if($userdata["user_lang"] != '' && forum_valid_language($userdata["user_lang"]))
 	     $default_lang = $userdata["user_lang"];
 	} else {
@@ -202,7 +202,7 @@ if($override_user_themes == 1 || !$theme)
    $sql = "SELECT * FROM themes WHERE theme_default = 1";
    if(!$r = db_query($sql, $db))
    {
-		die('<font size=+1>An Error Occured</font><hr>phpBB was unable to retrieve its default theme from the database.');
+		die('<font size=+1>An Error Occurred</font><hr>phpBB was unable to retrieve its default theme from the database.');
    }
    if($theme = db_fetch_array($r))
    {
@@ -260,7 +260,7 @@ $last_visit = $temptime;
 
 
 // There are a few variables from the language file that get eval()-ed
-// therefor if the user sets an invalid language file they can put the
+// therefore if the user sets an invalid language file they can put the
 // variable on the URL line and it will blindly eval() it. This is B - A - D!
 // Here we set said vairables to nothing, then if the lang file specified is not
 // valid they will remain as nothing..
